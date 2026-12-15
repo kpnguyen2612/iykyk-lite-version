@@ -37,18 +37,31 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .big.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
 .big.ghost:active{background:var(--card)}
 .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
-.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.dots i{width:10px;height:10px;border-radius:50%;background:var(--card2)}
-.dots i.d{background:var(--civ)}
-.dots i.c{background:var(--acc);box-shadow:0 0 0 4px rgba(255,207,63,.25)}
-.cardbox{width:100%;aspect-ratio:4/3;border-radius:28px;background:linear-gradient(160deg,var(--card2),var(--card));display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:18px;color:var(--ink);font-size:17px;font-weight:700;border:2px dashed var(--mut)}
-.cardbox.open{border:2px solid var(--civ);box-shadow:0 0 40px rgba(94,234,212,.28);animation:pop .35s ease}
-.cardbox.imp{border-color:var(--bad);box-shadow:0 0 40px rgba(255,111,97,.32)}
-.cardFrame{position:relative;width:100%}
-.cardFrame.timed .cardbox{border:2px solid var(--line)}
-#viewTime{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-#viewTime rect{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-dasharray:100;transition:stroke-dashoffset .2s linear}
-@keyframes pop{0%{transform:rotateY(80deg) scale(.9);opacity:.3}100%{transform:none;opacity:1}}
+body:has(.deal){background:#17181c}
+.deal{color:#f5f6fa;--mint:#0bc18e;width:min(100%,360px);align-self:center}
+.playerTag{background:#101115;padding:3px 11px;border-radius:20px;font-size:12px;text-transform:uppercase;margin-bottom:8px}
+.cardFrame{position:relative;width:100%;border-radius:28px;background:#222328;box-shadow:inset 0 0 0 3px #393a41}
+.cardbox{width:100%;min-height:clamp(390px,61dvh,480px);padding:56px 24px 28px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:18px;background:transparent;border-radius:inherit;color:inherit}
+.cardbox.open{padding-bottom:150px}
+.face{font-size:60px;line-height:1.1;display:block}
+.deal strong,.deal .word{display:block;color:var(--mint);font:800 28px/1.2 "Baloo 2",system-ui,sans-serif}
+.secret{width:100%;padding:14px 10px;background:#141519;border:1px solid #3b3c42;border-radius:20px}
+.secret small{font-weight:800;color:#a7a8b2;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.secret .word{margin:4px 0 8px;text-shadow:0 0 16px #00bd8833}
+.topic{display:inline-block;background:#302414;color:#ffbe32;padding:3px 12px;border:1px solid #654810;font-size:13px;font-weight:800}
+.cardAction{display:grid;place-items:center;width:100%;min-height:44px;border:1px solid #494a50;border-radius:30px;font-weight:800;color:inherit;background:none;font-size:15px}
+.hideRole{position:absolute;bottom:50px;left:24px;width:calc(100% - 48px)}
+.cardNote{position:absolute;bottom:28px;left:0;width:100%;font-size:11px;color:#b2b3bc;pointer-events:none}
+.badge{position:absolute;top:28px;left:24px;background:#0f1013;border:1px solid #393a40;padding:4px 10px;font-size:12px;font-weight:800;box-shadow:0 4px 12px #0004;pointer-events:none}
+#viewTime{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;color:var(--mint);filter:drop-shadow(0 0 9px currentColor)}
+#viewTime rect{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-dasharray:100 100;transition:stroke-dasharray .2s linear}
+.cardFrame.low #viewTime,.cardFrame.low .badge{color:var(--bad)}
+.progress{width:100%;border:1px solid #34353b;background:#222328;padding:7px;border-radius:30px;font-size:12px;color:#adaeb8}
+.progress b{color:#ff743a;font-size:13px}
+.dots{display:flex;gap:5px;justify-content:center;margin-top:5px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#494a50}
+.dots i.d{background:var(--mint)}
+.dots i.c{background:#ff743a;box-shadow:0 0 10px #ff743aaa}
 .word{font-size:42px;font-weight:800;color:var(--civ);line-height:1.05}
 .imp .word{color:var(--bad)}
 .timer{font-size:72px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--acc)}
@@ -846,63 +859,67 @@ function secondsLeft(){
  return Math.max(0,Math.ceil((G.viewUntil-Date.now())/1000));
 }
 function updateView(){
- if(!G?.viewUntil || G.locked)return;
+ if(!G?.viewUntil)return;
  const left=secondsLeft();
- if(!left){
-  clearInterval(viewTick);
-  G.locked=true;
-  G.open=false;
-  reveal();
-  return;
- }
- const counter=document.getElementById('viewTime');
- const elapsed=1-(G.viewUntil-Date.now())/(VIEW_SECONDS*1000);
- counter.firstElementChild.style.strokeDashoffset=-100*Math.max(0,elapsed);
- counter.setAttribute('aria-label','Còn '+left+' giây');
- counter.style.color=left<=5?'var(--bad)':'var(--acc)';
+ if(!left)return nextP();
+ const frame=document.querySelector('.cardFrame');
+ const remaining=(G.viewUntil-Date.now())/(VIEW_SECONDS*1000);
+ frame.querySelector('rect').style.strokeDasharray=Math.max(0,remaining*100)+' 100';
+ frame.classList.toggle('low',left<=5);
+ frame.querySelectorAll('.seconds').forEach(el=>el.textContent=left+'s');
 }
 document.addEventListener('visibilitychange',()=>{
- if(!G?.viewUntil || G.locked)return;
- if(document.hidden && G.open){
-  G.open=false;
-  reveal();
- }else updateView();
+ if(!G?.viewUntil)return;
+ if(document.hidden)nextP();
+ else updateView();
 });
 function reveal(){
- const timed=G.viewUntil && !G.locked;
- const p=G.i,imp=G.roles[p]===1,o=G.open;
- $(`<div class="stage">
-  <div class="dots">${G.roles.map((_,i)=>`<i class="${i<p?'d':i===p?'c':''}"></i>`).join('')}</div><p class="s">Người chơi ${p+1} / ${S.n}</p>
-  ${G.locked||timed?'':`<p class="s">Bạn có ${VIEW_SECONDS} giây từ lần lật đầu tiên</p>`}
-  <div class="cardFrame ${timed?'timed':''}">
-  <button ${G.locked?'disabled':''} class="cardbox ${o?'open':''} ${o&&imp?'imp':''}" onclick="flip()" aria-live="polite">
-   ${G.locked?'Hết giờ · Thẻ đã khóa':o?(imp?`<div class="word">Bạn là kẻ giả mạo</div><p class="s">${S.hint?'Chủ đề: '+G.cat:'Hãy nghe và đoán từ bí mật'}</p>`
-         :`<p class="s">${G.roles[p]===3?'Bạn là kẻ nói dối: bạn thắng nếu bị loại. Từ bí mật':'Từ bí mật'}</p><div class="word">${G.roles[p]===2?G.syn:G.word}</div>`):'Chạm để xem vai của bạn'}
-  </button>
-  ${timed?`<svg id="viewTime" role="timer"><rect width="100%" height="100%" rx="28" pathLength="100"/></svg>`:''}
+ const p=G.i,role=G.roles[p],imp=role===1;
+ const title=imp?'Kẻ Giả Mạo':role===3?'Kẻ Nói Dối':'Từ Khóa Bí Mật';
+ const label=imp?'Hòa nhập và đoán từ':role===3?'Hãy để cả nhóm loại bạn':'Từ khóa bí mật';
+ $(`<div class="stage deal">
+  <b class="playerTag">Người chơi ${p+1} / ${S.n}</b>
+  <div class="cardFrame">
+   ${G.open?`
+    <button class="cardbox open" onclick="nextP()">
+     <span><span class="face">${imp?'🥸':role===3?'🤥':'🤫'}</span><strong>${title}</strong></span>
+     <span class="secret"><small>${label}</small>
+      <span class="word">${imp?'???':role===2?G.syn:G.word}</span>
+      ${!imp||S.hint?`<span class="topic">Chủ đề: ${G.cat}</span>`:''}
+     </span>
+    </button>
+    <span class="badge" role="timer">⏱️ &nbsp; <span class="seconds"></span></span>
+    <button class="cardAction hideRole" onclick="nextP()">🙈 &nbsp; Đã nhớ, giấu vai trò</button>
+    <span class="cardNote">Chạm thẻ để giấu vai trò · Tự chuyển sau <span class="seconds"></span></span>
+    <svg id="viewTime" aria-hidden="true"><rect width="100%" height="100%" rx="28" pathLength="100"/></svg>
+   `:`
+    <button class="cardbox" onclick="flip()">
+     <span><span class="face">🤫</span><strong>Người chơi ${p+1}</strong></span>
+     <span class="secret">Chỉ mở khi bạn đã nhận máy.<br>Bạn có ${VIEW_SECONDS} giây để xem vai.<br>Giấu thẻ hoặc rời trang sẽ kết thúc lượt.</span>
+     <span class="cardAction">Chạm để xem vai của bạn</span>
+    </button>`}
   </div>
-  ${G.viewUntil?`<button class="big" onclick="nextP()">${p===S.n-1?'Bắt đầu thảo luận':'Chuyền cho người tiếp theo'}</button>`:'<p class="s">Đảm bảo chỉ mình bạn nhìn màn hình</p>'}
+  <div class="progress">Đã mở: <b>${p}/${S.n} người</b> &nbsp;(Còn ${S.n-p} người)
+   <div class="dots">${G.roles.map((_,i)=>`<i class="${i<p?'d':i===p?'c':''}"></i>`).join('')}</div>
+  </div>
  </div>`);
  updateView();
 }
 function flip(){
- if(G.locked)return;
- if(!G.viewUntil){
-  G.viewUntil=Date.now()+VIEW_SECONDS*1000;
-  viewTick=setInterval(updateView,200);
- }
- if(!secondsLeft())return updateView();
- G.open=!G.open;
- try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
+ if(G.open||G.i>=S.n)return;
+ G.open=true;
+ G.viewUntil=Date.now()+VIEW_SECONDS*1000;
+ viewTick=setInterval(updateView,200);
  reveal();
 }
 function nextP(){
  if(!G.viewUntil)return;
  clearInterval(viewTick);
  G.viewUntil=null;
- G.locked=false;
- G.open=false;G.i++;
- G.i>=S.n?discuss():reveal();
+ G.open=false;
+ G.i++;
+ if(G.i>=S.n)discuss();
+ else reveal();
 }
 function discuss(){
  if(G.t===undefined)G.t=S.n*60;
