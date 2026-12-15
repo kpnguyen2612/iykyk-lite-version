@@ -929,7 +929,7 @@ function reveal(){
      <span><span class="face">${imp?'🥸':role===3?'🤥':'🤫'}</span><strong>${title}</strong></span>
      <span class="secret"><small>${label}</small>
       <span class="word">${imp?'???':role===2?G.syn:G.word}</span>
-      ${!imp||S.hint?`<span class="topic">Chủ đề: ${G.cat}</span>`:''}
+      ${imp&&S.hint?`<span class="topic">Chủ đề: ${G.cat}</span>`:''}
      </span>
     </button>
     <span class="badge" role="timer">⏱️ &nbsp; <span class="seconds"></span></span>
