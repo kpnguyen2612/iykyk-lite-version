@@ -51,7 +51,6 @@ body:has(.deal){background:#17181c}
 .topic{display:inline-block;background:#302414;color:#ffbe32;padding:3px 12px;border:1px solid #654810;font-size:13px;font-weight:800}
 .cardAction{display:grid;place-items:center;width:100%;min-height:44px;border:1px solid #494a50;border-radius:30px;font-weight:800;color:inherit;background:none;font-size:15px}
 .hideRole{position:absolute;bottom:50px;left:24px;width:calc(100% - 48px)}
-.cardNote{position:absolute;bottom:28px;left:0;width:100%;font-size:11px;color:#b2b3bc;pointer-events:none}
 .badge{position:absolute;top:28px;left:24px;background:#0f1013;border:1px solid #393a40;padding:4px 10px;font-size:12px;font-weight:800;box-shadow:0 4px 12px #0004;pointer-events:none}
 #viewTime{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;color:var(--mint);filter:drop-shadow(0 0 9px currentColor)}
 #viewTime rect{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-dasharray:100 100;transition:stroke-dasharray .2s linear}
@@ -92,7 +91,6 @@ body:has(.stage){background:radial-gradient(ellipse at top,#1e302c,transparent 5
 .deal .word{line-height:1.15;margin:10px 0}
 .badge,.topic{border-radius:10px}
 .hideRole,.cardbox:not(.open) .cardAction{background:#353a40;border-color:#50555b}
-.cardNote{padding:0 8px;bottom:20px}
 .stage .big{padding:13px;color:#241908;box-shadow:0 4px #a86519}
 .stage .ghost{color:var(--ink);box-shadow:none;background:var(--card)}
 .stage h2{font:800 30px/1.2 "Baloo 2",system-ui;margin:0}
@@ -933,7 +931,6 @@ function reveal(){
     </button>
     <span class="badge" role="timer">⏱️ &nbsp; <span class="seconds"></span></span>
     <button class="cardAction hideRole" onclick="nextP()">🙈 &nbsp; Đã nhớ, giấu vai trò</button>
-    <span class="cardNote">Chạm thẻ để giấu vai trò · Tự chuyển sau <span class="seconds"></span></span>
     <svg id="viewTime" aria-hidden="true"><rect width="100%" height="100%" rx="28" pathLength="100"/></svg>
    `:`
     <button class="cardbox" onclick="flip()">
