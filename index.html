@@ -156,6 +156,12 @@ button:hover{filter:brightness(1.12)}
  .step{gap:3px}
 }
 @media(max-width:370px){.chips i{display:none}}
+.roleLabel{display:flex;align-items:center;gap:7px}
+.roleLabel .roleIcon{width:28px;flex:none}
+.names .roleLabel .roleIcon{width:38px}
+.names .roleLabel span:last-child{text-align:left}
+.face .roleIcon{filter:drop-shadow(0 5px 8px #160e3380)}
+@media(max-width:360px){.roleLabel .roleIcon{width:22px}.roleLabel{gap:4px}}
 </style>
 </head>
 <body>
@@ -839,6 +845,31 @@ const mascot=`<svg viewBox="0 0 100 100" aria-hidden="true">
   <rect x="21" y="35" width="58" height="31" rx="15" fill="#211637"/>
   <path stroke="white" stroke-width="10" stroke-linecap="round" d="M43 46v8m21-8v8"/>
  </svg>`;
+const costumes=[
+ ['#46dfa1','#baffdf',`<ellipse cx="50" cy="14" rx="22" ry="7" fill="none" stroke="#ffda57" stroke-width="5"/>
+  <path fill="#ffda57" d="M82 10l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/>`],
+ ['#ff716d','#ffcbc3',`<path fill="#ff544f" stroke="#ffcbc3" stroke-width="3" d="M19 45Q5 33 13 8Q20 23 36 27ZM81 45Q95 33 87 8Q80 23 64 27Z"/>`],
+ ['#69bafa','#c7eaff',`<path fill="#302054" stroke="#c7eaff" stroke-width="3" d="M19 37L27 11Q29 6 37 9L50 13L65 9Q72 7 74 14L81 37Z"/>
+  <path fill="#69bafa" d="M23 25H77L80 34H20Z"/>
+  <rect x="5" y="33" width="90" height="10" rx="5" fill="#24173f" stroke="#c7eaff" stroke-width="3"/>`],
+ ['#bc8bff','#ecdbff',`<path fill="#9354df" stroke="#ecdbff" stroke-width="3" d="M21 39Q18 19 7 24Q17 2 40 20L50 6L60 20Q83 2 93 24Q82 19 79 39Q50 27 21 39Z"/>
+  <g fill="#ffcf3f"><circle cx="8" cy="25" r="6"/><circle cx="92" cy="25" r="6"/><circle cx="50" cy="7" r="6"/></g>`]
+];
+function roleIcon(role){
+ const [fill,rim,hat]=costumes[role];
+ const eyes=[
+  'M39 54v8m22-8v8',
+  'M32 52l12 8m12 0 12-8',
+  'M34 58h9m14 0h9',
+  'M38 54v9m18-4 6-4 6 4'
+ ];
+ return `<svg class="roleIcon" viewBox="0 0 100 100" aria-hidden="true">
+  <path fill="${fill}" stroke="${rim}" stroke-width="4" d="M15 57a35 35 0 0 1 70 0q0 16 8 27-6 14-25 3-18 18-36 0Q13 98 7 84q8-11 8-27Z"/>
+  ${hat}
+  <rect x="20" y="43" width="60" height="31" rx="15" fill="#211637"/>
+  <path d="${eyes[role]}" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+ </svg>`;
+}
 function setup(){
  clearInterval(tick);
  const roles=[
@@ -854,7 +885,7 @@ function setup(){
  <div class="lobby"><aside><section class="panel">
  <div class="hd">Chia vai</div>
  ${roles.map(([key,label,note])=>`<div class="row">
- <div><b>${label}</b><small>${note}</small></div>
+ <div><b class="roleLabel">${key==='n'?'':roleIcon({imp:1,spy:2,liar:3}[key])}${label}</b><small>${note}</small></div>
  <div class="step"><button aria-label="Giảm ${label}" onclick="ch('${key}',-1)">−</button>
  <span>${S[key]}</span><button aria-label="Tăng ${label}" onclick="ch('${key}',1)">+</button></div></div>`).join('')}
  <div class="row"><b>Gợi ý chủ đề cho kẻ giả mạo</b><button aria-pressed="${S.hint}" class="chip switch ${S.hint?'on':''}" onclick="S.hint=!S.hint;setup()">${S.hint?'Bật':'Tắt'}</button></div>
@@ -926,7 +957,7 @@ function reveal(){
   <div class="cardFrame">
    ${G.open?`
     <button class="cardbox open" onclick="nextP()">
-     <span><span class="face">${imp?'🥸':role===3?'🤥':'🤫'}</span><strong>${title}</strong></span>
+     <span><span class="face">${roleIcon(role===2?0:role)}</span><strong>${title}</strong></span>
      <span class="secret"><small>${label}</small>
       <span class="word">${imp?'???':role===2?G.syn:G.word}</span>
       ${imp&&S.hint?`<span class="topic">Chủ đề: ${G.cat}</span>`:''}
@@ -1061,7 +1092,7 @@ function end(w){
   <div class="sheet"><p class="s">Từ bí mật</p><b>${G.word}</b>
   ${G.roles.includes(2)?`<p class="s">Từ của gián điệp</p><b class="spy">${G.syn}</b>`:''}</div>
   <div class="names">${G.roles.map((r,i)=>`<div class="row r${r}">
-   <span><b>Người chơi ${i+1}</b><small>${['Dân thường','Kẻ giả mạo','Gián điệp','Kẻ nói dối'][r]}${G.alive[i]?'':' · Đã loại'}</small></span>
+   <span class="roleLabel">${roleIcon(r)}<span><b>Người chơi ${i+1}</b><small>${['Dân thường','Kẻ giả mạo','Gián điệp','Kẻ nói dối'][r]}${G.alive[i]?'':' · Đã loại'}</small></span></span>
    <span><b>${T[i]} điểm</b><small>+${d[i]} ván này</small></span></div>`).join('')}</div>
   <button class="big" onclick="start()">Chơi tiếp, từ mới</button>
   <button class="big ghost" onclick="setup()">Đổi cài đặt</button>
