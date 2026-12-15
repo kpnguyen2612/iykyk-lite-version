@@ -17,5 +17,5 @@ Trò chơi tiệc tùng (party game) offline chuyền điện thoại siêu nh�
 
 
 ## 📦 Nội dung kho từ
-- Tích hợp sẵn **488 cặp từ tiếng Việt** chia theo 14 chủ đề phong phú: Đồ ăn, Động vật, Nơi chốn, Vật dụng, Nghề & đời sống, Thiên nhiên, Giải trí, Người nổi tiếng, Ứng dụng, Đồ uống, Thể thao, Trò chơi, Sự kiện & lễ, Thương hiệu.
+- Tích hợp sẵn **608 cặp từ tiếng Việt** chia theo 20 chủ đề phong phú: Đồ ăn, Động vật, Nơi chốn, Vật dụng, Nghề & đời sống, Thiên nhiên, Giải trí, Người nổi tiếng, Ứng dụng, Đồ uống, Thể thao, Trò chơi, Sự kiện & lễ, Thương hiệu, Học đường, Du lịch, Âm nhạc, Thời trang, Nhà bếp, Cảm xúc.
 - Ghi nhớ các cặp từ đã chơi vào `localStorage` để không bị trùng lặp.

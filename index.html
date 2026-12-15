@@ -62,13 +62,703 @@ details{background:var(--card);border:1px solid var(--line);border-radius:16px;p
 details summary{cursor:pointer;font-weight:800;color:var(--ink)}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{height:auto;min-height:100dvh;background:radial-gradient(ellipse at top,#352858,transparent 65%),#151126}
+main{max-width:500px;min-height:100dvh}
+main:has(.lobby){max-width:960px;gap:20px}
+header{display:flex;align-items:center;gap:15px}
+header svg{width:86px;flex:none;transform:rotate(-8deg)}
+h1{font-size:clamp(28px,5vw,46px);font-weight:800;letter-spacing:-1px;margin:0 0 8px}
+.lobby{display:grid;gap:16px;align-items:start}
+.panel,details{background:#251e40;border:1px solid #473963;border-radius:22px;padding:16px}
+.panel .row{background:none;border:0;border-bottom:1px solid #403558;border-radius:0;padding:10px 0}
+.panel .row:last-child{border:0;padding-bottom:0}
+.hd{margin:0 0 8px;color:#d6c5ff;min-height:36px}
+.step{gap:6px}
+.step button{background:#433563;border-radius:14px}
+.step button:last-child{background:#c6adff;color:#21163c}
+.row small{font-size:13px;font-weight:500}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.chips .chip{display:flex;align-items:center;text-align:left;padding:8px;gap:5px;background:#1b1632;border-radius:12px;font-size:14px}
+.chips .on,.switch.on{color:#f6f1ff;background:#493779;border-color:#9974e8}
+.chips .chip:before{content:'';width:16px;height:16px;flex:none;border-radius:5px;background:#30254b;border:1px solid #776695;text-align:center;line-height:16px}
+.chips .on:before{content:'✓';background:#ccafff;color:#21163c;border-color:transparent}
+.chips i{margin-left:auto;opacity:.85}
+.switch{min-width:70px}
+footer{position:sticky;bottom:0;padding:10px 0 max(16px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#151126 35%);margin-top:auto}
+footer .big{padding:12px}
+.big:disabled{background:#cbc1de;box-shadow:none;cursor:default}
+button:hover{filter:brightness(1.12)}
+.word{font-size:clamp(30px,8vw,42px);overflow-wrap:anywhere}
+@media(min-width:800px){
+ .lobby{grid-template-columns:2fr 3fr}
+ .chips{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .lobby aside{grid-column:1;grid-row:1}
+}
+@media(max-width:480px){
+ main{padding:16px 12px}
+ header svg{width:62px}
+ header p.s{font-size:13px}
+ .panel{padding:12px}
+ .chips .chip{font-size:13px}
+ .step button{width:40px}
+ .step{gap:3px}
+}
+@media(max-width:370px){.chips i{display:none}}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <script>
-const _D="ewoixJDhu5MgxINuIjpbWyJwaOG7nyIsImjhu6cgdGnhur91Il0sWyJiw6FuaCBtw6wiLCJiw6FuaCBiYW8iXSxbImLDum4gY2jhuqMiLCJiw7puIHRo4buLdCBuxrDhu5tuZyJdLFsiY8ahbSB04bqlbSIsImPGoW0gdHLhu5luIl0sWyJiw6FuaCB4w6hvIiwiYsOhbmggcMOtYSJdLFsiaOG7pyB0aeG6v3UiLCJtw6wgcXXhuqNuZyJdLFsiY2jDqCIsImNow6FvIl0sWyJuZW0gY2h1YSIsImNo4bqjIGdpw7IiXSxbImLDum4gYsOyIiwiYsO6biByacOqdSJdLFsicGjhu58gY3Xhu5FuIiwiYsOhbmggeMOobyJdLFsieMO0aSIsIm7hur9wIGPhuqltIl0sWyJjaMOhbyBsw7JuZyIsImNow6FvIHPGsOG7nW4iXSxbImLDoW5oIGN14buRbiIsImLDoW5oIHjDqG8iXSxbImzhuql1Iiwibsaw4bubbmciXSxbImLDoW5oIGNoxrBuZyIsImLDoW5oIHTDqXQiXSxbImLDum4gcmnDqnUiLCJiw7puIG3hu41jIl0sWyJtw6wgcXXhuqNuZyIsImNhbyBs4bqndSJdLFsiY8ahbSBjaGnDqm4iLCJtw6wgeMOgbyJdLFsiYsOhbmggZmxhbiIsImtlbSJdLFsiYsO6biDEkeG6rXUiLCJiw6FuaCB0csOhbmcgdHLhu5luIl0sWyJiw6FuaCB0csOhbmcgbsaw4bubbmciLCJiw6FuaCB0csOhbmcgY3Xhu5FuIl0sWyLhu5FjIiwic8OyIl0sWyJ0aOG7i3Qga2hvIiwiY8OhIGtobyJdLFsiY2FuaCBjaHVhIiwiY2FuaCBraOG7lSBxdWEiXSxbImNo4bqjIGPDoSIsImNo4bqjIGzhu6VhIl0sWyJ4w7pjIHjDrWNoIiwibOG6oXAgeMaw4bufbmciXSxbImLDoW5oIGLDqG8iLCJiw6FuaCBu4bqtbSJdLFsiYsO6biBt4bqvbSIsImLDum4gY8OhIl0sWyJiw6FuaCBjYW5oIiwiaOG7pyB0aeG6v3UiXSxbInRy4bupbmcgduG7i3QgbOG7mW4iLCJ0cuG7qW5nIGPDunQiXSxbImtlbSIsIsSRw6EgYsOgbyJdLFsic+G7r2EgY2h1YSIsInBow7QgbWFpIl0sWyJiw6FuaCBiYW8iLCJiw6FuaCBn4buRaSJdLFsibeG7sWMgbsaw4bubbmciLCJnw6Agbsaw4bubbmciXSxbImLDoW5oIMSRw7pjIiwiYsOhbmggZ2nDsiJdLFsiYsOhbmggcsOhbiIsImLDoW5oIHjDqG8iXSxbImLDum4gdGhhbmciLCJiw7puIOG7kWMiXSxbIm1p4bq/biBnw6AiLCJtaeG6v24gbMawxqFuIl0sWyJ4w7RpIGfDoCIsInjDtGkgeMOpbyJdLFsiY2jDoW8iLCJzw7pwIl0sWyJnw6AgcsOhbiIsInRo4buLdCBuxrDhu5tuZyJdLFsicGl6emEiLCJiw6FuaCBtw6wga+G6uXAiXSxbImhhbWJ1cmdlciIsInNhbmR3aWNoIl0sWyJtw6wgdMO0bSIsInBo4bufIl0sWyJz4bqndSByacOqbmciLCJtw610Il0sWyJiw6FuaCBi4buZdCBs4buNYyIsImLDoW5oIMOtdCJdLFsiY8ahbSBjaMOheSIsImPGoW0gbGFtIl0sWyJuZW0gbsaw4bubbmciLCJjaOG6oyByYW0iXSxbImfhu49pIiwic2FsYWQiXSxbImLDoW5oIGvhurlwIiwid2FmZmxlIl0sWyJrZW0gcXVlIiwia2VtIOG7kWMgcXXhur8iXSxbImLDum4gY8OhIiwiYsO6biBz4bupYSJdLFsicGjhu58gYsOyIiwicGjhu58gZ8OgIl0sWyJiw6FuaCB0csOhbmcgdHLhu5luIiwiYsOhbmggdHLDoW5nIG7GsOG7m25nIl0sWyJnw6AgcsOhbiIsImfDoCBxdWF5Il0sWyJtw6wgY2F5IiwibOG6qXUgVGjDoWkiXV0sCiLEkOG7mW5nIHbhuq10IjpbWyJjaMOzIiwiYsOyIl0sWyJtw6hvIiwiaOG7lSJdLFsidm9pIiwidMOqIGdpw6FjIl0sWyJraOG7iSIsInbGsOG7o24iXSxbInLDuWEiLCJiYSBiYSJdLFsi4bq/Y2giLCJjw7NjIl0sWyJnw6AiLCJ24buLdCJdLFsiY2jDsyIsInPDs2kiXSxbImjhu5UiLCJiw6FvIl0sWyJjdWEiLCJnaOG6uSJdLFsib25nIiwicnXhu5NpIl0sWyJkxqFpIiwiY2hpbSJdLFsibmjDrW0iLCJjaHXhu5l0Il0sWyJiw7IiLCJiw6oiXSxbInbhu4t0Iiwibmfhu5duZyJdLFsiaGVvIiwiZMOqIl0sWyJkw6oiLCJj4burdSJdLFsibmfhu7FhIiwibOG7q2EiXSxbImPDoSBoZW8iLCJjw6Egdm9pIl0sWyJjw6EgY2jDqXAiLCJjw6EgcsO0Il0sWyJn4bqldSIsImfhuqV1IHRyw7pjIl0sWyJ0aOG7jyIsInPDs2MiXSxbInLhuq9uIiwidGjhurFuIGzhurFuIl0sWyJixrDhu5ttIiwiY2h14buTbiBjaHXhu5NuIl0sWyJraeG6v24iLCJt4buRaSJdLFsibXXhu5dpIiwicnXhu5NpIl0sWyJjw7RuZyIsImfDoCB0w6J5Il0sWyJjw7oiLCLEkeG6oWkgYsOgbmciXSxbInPGsCB04butIiwiYsOhbyJdLFsiY8OhIG3huq1wIiwiY8OhIMSRdeG7kWkiXSxbImPDoSB2w6BuZyIsImPDoSBj4bqjbmgiXSxbIm5n4buXbmciLCJ0aGnDqm4gbmdhIl0sWyJuaOG7h24iLCJzw6J1Il0sWyJj4burdSIsImzhuqFjIMSRw6AiXSxbImzhuqFjIMSRw6AiLCJuZ+G7sWEgduG6sW4iXSxbImLhu5MgY8OidSIsImNoaW0gc+G6uyJdLFsia2jhu4kgxJHhu5l0IiwixJHGsOG7nWkgxrDGoWkiXSxbImThur8iLCJjaMOidSBjaOG6pXUiXSxbInThuq9jIGvDqCIsInRo4bqhY2ggc8O5bmciXSxbImPDoSB0aHUiLCJjw6Egbmfhu6siXSxbImPDoW8iLCJjaMOzIHLhu6tuZyJdLFsiaMawxqF1IiwibmFpIl0sWyJz4bupYSIsIm3hu7FjIl0sWyJi4bqhY2ggdHXhu5ljIiwibeG7sWMiXSxbImNoaW0gw6luIiwiY2hpbSB54bq/biJdLFsiduG6uXQiLCJjaGltIHPDoW8iXSxbInThurFtIiwic8OidSBixrDhu5ttIl0sWyJo4bq/biIsInPDsiJdLFsic8OzYyIsImNo4buTbiJdLFsiY8OhIHPhuqV1Iiwia+G7syDEkcOgIl0sWyLEkeG6oWkgYsOgbmciLCJkaeG7gXUgaMOidSJdLFsibmfhu7FhIHbhurFuIiwiaMawxqF1IGNhbyBj4buVIl0sWyJn4bqldSBi4bqvYyBj4buxYyIsImfhuqV1IG7DonUiXSxbImNow7MgYsOpYyBnacOqIiwiY2jDsyBzxINuIl0sWyJtw6hvIEJhIFTGsCIsIm3DqG8gQW5oIl0sWyJjw6Ega29pIiwiY8OhIGNow6lwIl0sWyJzw6J1IHLDs20iLCJzw6J1IGLGsOG7m20iXSxbImPDoSBi4buRbmciLCJjw6EgdHLDqiJdXSwKIk7GoWkgY2jhu5FuIjpbWyJIw6AgTuG7mWkiLCJIdeG6vyJdLFsiU8OgaSBHw7JuIiwixJDDoCBO4bq1bmciXSxbIsSQw6AgTOG6oXQiLCJTYXBhIl0sWyJQaMO6IFF14buRYyIsIkPDtG4gxJDhuqNvIl0sWyJI4buZaSBBbiIsIkjDoCBO4buZaSJdLFsiU2FwYSIsIk3hu5ljIENow6J1Il0sWyJjaOG7oyBC4bq/biBUaMOgbmgiLCJjaOG7oyDEkOG7k25nIFh1w6JuIl0sWyJI4buTIEfGsMahbSIsIkjhu5MgVMOieSJdLFsiSHXhur8iLCLEkMOgIE7hurVuZyJdLFsiTmhhIFRyYW5nIiwiVsWpbmcgVMOgdSJdLFsiQ+G6p24gVGjGoSIsIkPDoCBNYXUiXSxbIk3FqWkgTsOpIiwiUGhhbiBUaGnhur90Il0sWyJi4buHbmggdmnhu4duIiwicGjDsm5nIGtow6FtIl0sWyJzw6JuIGJheSIsImdhIHTDoHUiXSxbIsSQw6AgTuG6tW5nIiwiUXV5IE5oxqFuIl0sWyJI4bqjaSBQaMOybmciLCJRdeG6o25nIE5pbmgiXSxbIk5pbmggQsOsbmgiLCJIw6AgR2lhbmciXSxbIkRpbmggxJDhu5ljIEzhuq1wIiwiTmjDoCB0aOG7nSDEkOG7qWMgQsOgIl0sWyJMxINuZyBCw6FjIiwiVsSDbiBNaeG6v3UiXSxbInNpw6p1IHRo4buLIiwiY2jhu6MiXSxbImPDtG5nIHZpw6puIiwidsaw4budbiB0aMO6Il0sWyJ0aMawIHZp4buHbiIsIm5ow6Agc8OhY2giXSxbInLhuqFwIGNoaeG6v3UgcGhpbSIsIm5ow6AgaMOhdCJdLFsiYsOjaSBiaeG7g24iLCJo4buTIGLGoWkiXSxbImNow7lhIiwibmjDoCB0aOG7nSJdLFsidHLGsOG7nW5nIGjhu41jIiwixJHhuqFpIGjhu41jIl0sWyJxdcOhbiBuaOG6rXUiLCJxdcOhbiBjw6AgcGjDqiJdLFsiY2h1bmcgY8awIiwibmjDoCBwaOG7kSJdLFsiYuG6v24geGUiLCJi4bq/biB0w6B1Il0sWyJRdXkgTmjGoW4iLCJQaMO6IFnDqm4iXSxbIkPDoXQgQsOgIiwiTMO9IFPGoW4iXSxbIk3hu5ljIENow6J1IiwiQmEgVsOsIl0sWyJUcsOgbmcgQW4iLCJCw6FpIMSQw61uaCJdLFsixJDhu4thIMSR4bqhbyBD4bunIENoaSIsIsSQ4buLYSDEkeG6oW8gVuG7i25oIE3hu5FjIl0sWyJuaMOgIHRo4budIiwidGjDoW5oIMSRxrDhu51uZyJdLFsic8OibiB24bqtbiDEkeG7mW5nIiwibmjDoCB0aGkgxJHhuqV1Il0sWyJuZ8OibiBow6BuZyIsImLGsHUgxJFp4buHbiJdLFsia2jDoWNoIHPhuqFuIiwibmjDoCBuZ2jhu4kiXSxbIm1hbGwiLCJjaOG7oyDEkcOqbSJdLFsiVGFtIMSQ4bqjbyIsIkJhIFbDrCJdLFsiTcO5IENhbmcgQ2jhuqNpIiwiTeG7mWMgQ2jDonUiXSxbIlBob25nIE5oYSIsIlRyw6BuZyBBbiJdLFsiQsOgIE7DoCBIaWxscyIsIlN1biBXb3JsZCJdLFsiQ+G6p3UgUuG7k25nIiwiQ+G6p3UgVsOgbmciXSxbIkLDo2kgU2FvIiwiQsOjaSBEw6BpIl0sWyJWxaluZyBUw6B1IiwiTG9uZyBI4bqjaSJdLFsibmjDoCBow6BuZyIsInF1w6FuIMSDbiJdLFsiaG9tZSBzdGF5IiwicXXDoW4gbmV0Il0sWyJwaMOybmcgZ3ltIiwicGjDsm5nIHlvZ2EiXSxbInRp4buHbSBj4bqvdCB0w7NjIiwidGnhu4dtIG5haWwiXSxbImPDtG5nIHR5IiwidsSDbiBwaMOybmciXSxbIm5ow6AgbcOheSIsInjGsOG7n25nIl0sWyJCdcO0biBNYSBUaHXhu5l0IiwiUGxlaWt1Il0sWyJDw6AgTWF1IiwiQuG6oWMgTGnDqnUiXSxbIkLhur9uIFRyZSIsIlRp4buBbiBHaWFuZyJdLFsiVmlucGVhcmwiLCJTdW4gV29ybGQiXSxbIkxhbmRtYXJrIDgxIiwiQml0ZXhjbyJdLFsiTmjDoCBow6F0IEzhu5tuIiwiTmjDoCBow6F0IFRow6BuaCBwaOG7kSJdLFsidHLGsOG7nW5nIG3huqdtIG5vbiIsInRyxrDhu51uZyB0aeG7g3UgaOG7jWMiXSxbInF1w6FuIHRyw6Agc+G7r2EiLCJxdcOhbiBrZW0iXSxbImNo4bujIG7hu5VpIiwiY2jhu6MgxJHDqm0iXSxbInPDom4gZ29sZiIsInPDom4gdGVubmlzIl0sWyJMb3R0ZSIsIlRha2FzaGltYXlhIl0sWyJBZW9uIiwiVmluY29tIl0sWyJXaW5tYXJ0IiwiQsOhY2ggSMOzYSBYYW5oIl0sWyJHYSBTw6BpIEfDsm4iLCJHYSBIw6AgTuG7mWkiXSxbIk7hu5lpIELDoGkiLCJUw6JuIFPGoW4gTmjhuqV0Il0sWyJwaOG7kSDEkWkgYuG7mSBOZ3V54buFbiBIdeG7hyIsInBo4buRIMSRaSBi4buZIEjhu5MgR8awxqFtIl0sWyJD4bqndSBMb25nIEJpw6puIiwiQ+G6p3UgVGjEg25nIExvbmciXSxbIk5ow6AgdGjhu50gxJDhu6ljIELDoCIsIk5ow6AgdGjhu50gTOG7m24gSMOgIE7hu5lpIl0sWyJTdeG7kWkgVGnDqm4iLCLEkOG6p20gU2VuIl0sWyLEkOG6oWkgTuG7mWkgSHXhur8iLCJIb8OgbmcgdGjDoG5oIFRoxINuZyBMb25nIl1dLAoiVuG6rXQgZOG7pW5nIjpbWyJuw7NuIGzDoSIsIm3FqSBi4bqjbyBoaeG7g20iXSxbInhlIG3DoXkiLCJ4ZSDEkeG6oXAiXSxbImTDqXAgdMO0bmciLCJnacOgeSBzYW5kYWwiXSxbInF14bqhdCIsIm3DoXkgbOG6oW5oIl0sWyJ04bunIGzhuqFuaCIsInThu6cgxJHDtG5nIl0sWyJiw6BuIOG7p2kiLCJtw6F5IHPhuqV5IHTDs2MiXSxbIsO0IGTDuSIsIsOhbyBtxrBhIl0sWyJn4buRaSDDtG0iLCJn4buRaSBu4bqxbSJdLFsixJFp4buBdSBraGnhu4NuIiwiY2h14buZdCBtw6F5IHTDrW5oIl0sWyJu4buTaSBjxqFtIMSRaeG7h24iLCJu4buTaSDDoXAgc3XhuqV0Il0sWyJjw6J5IGNo4buVaSIsImPDonkgbGF1IG5ow6AiXSxbImvDrW5oIHLDom0iLCJrw61uaCBj4bqtbiJdLFsiYuG6rXQgbOG7rWEiLCJkacOqbSJdLFsi4buVIGtow7NhIiwiY2jDrGEga2jDs2EiXSxbImfGsMahbmciLCJj4butYSBrw61uaCJdLFsixJFp4buHbiB0aG/huqFpIiwibcOheSB0w61uaCBi4bqjbmciXSxbImxhcHRvcCIsIm3DoXkgdMOtbmggxJHhu4MgYsOgbiJdLFsidGFpIG5naGUiLCJsb2EiXSxbImLDoG4gY2jhuqNpIiwibMaw4bujYyJdLFsia2VtIMSRw6FuaCByxINuZyIsInjDoCBwaMOybmciXSxbImtoxINuIHThuq9tIiwia2jEg24gbeG6t3QiXSxbIm3DoXkgZ2nhurd0IiwibcOheSBy4butYSBjaMOpbiJdLFsibMOyIHZpIHPDs25nIiwibMOyIG7GsOG7m25nIl0sWyJnaOG6vyBzb2ZhIiwiZ2jhur8gxJHhuql1Il0sWyLEkeG7k25nIGjhu5MiLCJ2w7JuZyB0YXkiXSxbInbDrSIsInTDumkgeMOhY2giXSxbImJhIGzDtCIsInZhbGkiXSxbImLDunQgYmkiLCJiw7p0IGNow6wiXSxbImvDqW8iLCJkYW8iXSxbIsSRw6huIHBpbiIsIsSRw6huIGLDoG4iXSxbImLDoG4gcGjDrW0iLCJjaHXhu5l0Il0sWyJtw6F5IOG6o25oIiwibcOheSBxdWF5Il0sWyJz4bqhYyBk4buxIHBow7JuZyIsInPhuqFjIHBpbiJdLFsibuG7k2kgY2hpw6puIGtow7RuZyBk4bqndSIsImzDsiBuxrDhu5tuZyDEkWnhu4duIl0sWyLhuqVtIMSRdW4gbsaw4bubYyIsImLDrG5oIHRo4buneSJdLFsibXXhu5duZyIsIsSRxalhIl0sWyJ0aOG7m3QiLCJkYW8gdGjhu5t0Il0sWyJraOG6qXUgdHJhbmciLCJraMSDbiBjaGUgbeG6t3QiXSxbImTDonkgY2h1eeG7gW4iLCJuaOG6q24iXSxbIm3FqSBsxrDhu6FpIHRyYWkiLCJtxakgbGVuIl0sWyJjaOG6o28iLCJu4buTaSJdLFsixJHFqWEiLCJuxKlhIl0sWyJseSIsImPhu5FjIl0sWyJjaGFpIiwibOG7jSJdLFsidGjDuW5nIHLDoWMiLCJ04bunIMSR4buTIl0sWyJiw7phIiwiY8awYSJdLFsidHVhIHbDrXQiLCJrw6xtIl0sWyJiw7NuZyDEkcOobiIsIsSRw6huIOG7kW5nIl0sWyLhu5UgY+G6r20iLCJwaMOtY2ggY+G6r20iXSxbIsSRaeG7gXUgaMOyYSIsInF14bqhdCB0cuG6p24iXSxbInNvbiBtw7RpIiwicGjhuqVuIG3DoSJdLFsibsaw4bubYyBob2EiLCJu4bq/biB0aMahbSJdLFsiw7QgdMO0IiwieGUgdOG6o2kiXSxbInRpdmkiLCJtw6BuIGjDrG5oIl0sWyJiw6xuaCBnaeG7ryBuaGnhu4d0IiwiYsOsbmggbsaw4bubYyJdLFsidMO6aSBuaWxvbiIsInTDumkgZ2nhuqV5Il0sWyJnxINuZyB0YXkiLCJraMSDbiBxdcOgbmciXSxbIsOhbyBraG/DoWMiLCLDoW8gbGVuIl0sWyJnacOgeSB0aOG7gyB0aGFvIiwiZ2nDoHkgZGEiXSxbImTDqXAgbMOqIiwiZMOpcCBzYW5kYWwiXSxbImLDoG4gaOG7jWMiLCJiw6BuIGzDoG0gdmnhu4djIl0sWyJnaOG6vyBn4buXIiwiZ2jhur8gbmjhu7FhIl0sWyJu4buHbSIsImdpxrDhu51uZyJdXSwKIk5naOG7gSAmIMSR4budaSBz4buRbmciOltbImLDoWMgc8SpIiwieSB0w6EiXSxbInNoaXBwZXIiLCJ0w6BpIHjhur8iXSxbImdpw6FvIHZpw6puIiwiZ2nhuqNuZyB2acOqbiJdLFsiY2Egc8SpIiwibmjhuqFjIHPEqSJdLFsiY8O0bmcgYW4iLCJi4buZIMSR4buZaSJdLFsixJHhuqd1IGLhur9wIiwidGjhu6MgbMOgbSBiw6FuaCJdLFsidGjhu6MgY+G6r3QgdMOzYyIsInRo4bujIGzDoG0gbmFpbCJdLFsibmjDoCBiw6FvIiwiYmnDqm4gdOG6rXAgdmnDqm4iXSxbImvhu7kgc8awIiwia2nhur9uIHRyw7pjIHPGsCJdLFsibHXhuq10IHPGsCIsInRo4bqpbSBwaMOhbiJdLFsibsO0bmcgZMOibiIsIm5nxrAgZMOibiJdLFsidMOgaSB44bq/IHRheGkiLCJ4ZSDDtG0iXSxbInN0cmVhbWVyIiwieW91dHViZXIiXSxbInbhuq1uIMSR4buZbmcgdmnDqm4iLCJodeG6pW4gbHV54buHbiB2acOqbiJdLFsiZGnhu4VuIHZpw6puIiwibmfGsOG7nWkgbeG6q3UiXSxbImjhu41hIHPEqSIsIm5oaeG6v3Ag4bqjbmggZ2lhIl0sWyJwaGkgY8O0bmciLCJ0aeG6v3AgdmnDqm4gaMOgbmcga2jDtG5nIl0sWyJsw61uaCBj4bupdSBo4buPYSIsImPhuqNuaCBzw6F0IGdpYW8gdGjDtG5nIl0sWyLEkWkgY2jhu6MiLCLEkWkgc2nDqnUgdGjhu4siXSxbIm5n4bunIHRyxrBhIiwibmfhu6cgxJHDqm0iXSxbIm5ow6AgdsSDbiIsIm5ow6AgdGjGoSJdLFsidGjhu6MgbWF5IiwidGjhu6MgdGjDqnUiXSxbIm5oYSBzxKkiLCJkxrDhu6NjIHPEqSJdLFsia+G6vyB0b8OhbiIsInRo4bunIHF14bu5Il0sWyJs4bqtcCB0csOsbmggdmnDqm4iLCJr4bu5IHPGsCBwaOG6p24gbeG7gW0iXSxbInRo4bujIMSRaeG7h24iLCJ0aOG7oyBuxrDhu5tjIl0sWyJi4bqjbyB24buHIiwidOG6oXAgduG7pSJdLFsiTUMiLCJkaeG7hW4gZ2nhuqMiXSxbInTEg25nIGNhIiwidHLhu7FjIMSRw6ptIl0sWyJzaW5oIHZpw6puIiwiaOG7jWMgc2luaCJdLFsidGjhu6MgeMOieSIsInRo4bujIG3hu5ljIl0sWyJ0aOG7oyBz4butYSB4ZSIsInRo4bujIHPhu61hIMSRaeG7h24gdGhv4bqhaSJdLFsiZ2nDoW0gxJHhu5FjIiwidHLGsOG7n25nIHBow7JuZyJdLFsidGjGsCBrw70iLCJ0cuG7oyBsw70iXSxbIm5ow6AgxJHhuqd1IHTGsCIsIm5ow6AgbcO0aSBnaeG7m2kiXSxbInkgdMOhIiwiaOG7mSBsw70iXSxbInBoacOqbiBk4buLY2giLCJiacOqbiBk4buLY2giXSxbInRo4bqneSBiw7NpIiwidGjhuqd5IHBob25nIHRo4buneSJdLFsibmdo4buJIHBow6lwIiwibmdo4buJIOG7kW0iXSxbImvhurl0IHhlIiwibmfhuq1wIG7GsOG7m2MiXSxbIsSRaSBsw6BtIiwixJFpIGjhu41jIl0sWyLEg24gdOG7kWkiLCLEg24gdHLGsGEiXSxbImLDoW4gaMOgbmcgb25saW5lIiwiYsOhbiBow6BuZyBjaOG7oyJdLFsi4bufIHRy4buNIiwi4bufIGvDvSB0w7pjIHjDoSJdLFsidGjhuqd5IGdpw6FvIiwiY8O0IGdpw6FvIl0sWyJuaMOibiB2acOqbiB2xINuIHBow7JuZyIsIm5ow6JuIHZpw6puIGLDoW4gaMOgbmciXSxbInRyxrDhu59uZyBuaMOzbSIsInF14bqjbiBsw70iXSxbInRo4buxYyB04bqtcCBzaW5oIiwibmjDom4gdmnDqm4gbeG7m2kiXSxbImzDoG0gdGjDqm0iLCJsw6BtIHThu7EgZG8iXSxbIsSRaSBjw7RuZyB0w6FjIiwixJFpIGR1IGzhu4tjaCJdLFsixINuIHPDoW5nIiwixINuIHbhurd0Il0sWyJjaOG6oXkgZGVhZGxpbmUiLCJo4buNcCBvbmxpbmUiXSxbInTEg25nIGzGsMahbmciLCJ0aMaw4bufbmcgVOG6v3QiXSxbIm5n4bunIG7GsOG7m25nIiwidGjhu6ljIGtodXlhIl1dLAoiVGhpw6puIG5oacOqbiI6W1sibcawYSIsInPGsMahbmcgbcO5Il0sWyJz4bqlbSIsInPDqXQiXSxbIm7DumkiLCLEkeG7k2kiXSxbInPDtG5nIiwic3Xhu5FpIl0sWyJiaeG7g24iLCJo4buTIl0sWyJy4burbmciLCJ2xrDhu51uIl0sWyJob2Egc2VuIiwiaG9hIHPDum5nIl0sWyJob2EgbWFpIiwiaG9hIMSRw6BvIl0sWyJjw6J5IGThu6thIiwiY8OieSBjYXUiXSxbInRyZSIsImxp4buFdSJdLFsibeG6t3QgdHLEg25nIiwibmfDtGkgc2FvIl0sWyJj4bqndSB24buTbmciLCJyw6FuZyBjaGnhu4F1Il0sWyJzYW4gaMO0Iiwicm9uZyBiaeG7g24iXSxbInRow6FjIG7GsOG7m2MiLCJoYW5nIMSR4buZbmciXSxbImLDo28iLCJs4buRYyB4b8OheSJdLFsidHV54bq/dCIsIm3GsGEgxJHDoSJdLFsic2EgbeG6oWMiLCJ0aOG6o28gbmd1ecOqbiJdLFsixJHhuqNvIiwiYsOhbiDEkeG6o28iXSxbIm7huq9uZyIsIm7Ds25nIGLhu6ljIl0sWyJob2EgaOG7k25nIiwiaG9hIGPDumMiXSxbImPDonkgxJFhIiwiY8OieSBiw6BuZyJdLFsiY+G7jyIsInLDqnUiXSxbImFvIiwixJHhuqdtIl0sWyJsw7phIiwibmfDtCJdLFsiYsOsbmggbWluaCIsImhvw6BuZyBow7RuIl0sWyJsxakiLCJzw7NuZyB0aOG6p24iXSxbIm3GsGEgcGjDuW4iLCJtxrBhIHLDoG8iXSxbIm3hurd0IHRy4budaSIsIm5nw7RpIHNhbyJdLFsibcOieSIsImtow7NpIl0sWyJjw6F0IiwixJHhuqV0Il0sWyJiw7luIiwixJHhuqV0IHPDqXQiXSxbImhvYSBjw7pjIiwiaG9hIGPhuqNpIl0sWyJob2EgaMaw4bubbmcgZMawxqFuZyIsImhvYSBjw7pjIGThuqFpIl0sWyJjw6J5IHRow7RuZyIsImPDonkgdMO5bmciXSxbImPDonkgbcOtYSIsImPDonkgbmfDtCJdLFsiaG9hIHBoxrDhu6NuZyIsImhvYSBi4bqxbmcgbMSDbmciXSxbIsSR4buTaSIsImfDsiJdLFsidGh1bmcgbMWpbmciLCLEkeG7k25nIGLhurFuZyJdLFsixJHhu5NuZyBi4bqxbmciLCJjYW8gbmd1ecOqbiJdLFsiaOG7kyIsIsSR4bqnbSBs4bqneSJdLFsic3Xhu5FpIiwia2hlIG7GsOG7m2MiXSxbInPGsMahbmciLCJoxqFpIG7GsOG7m2MiXSxbIm7DumkgbOG7rWEiLCLEkeG7mW5nIMSR4bqldCJdLFsixJFvbSDEkcOzbSIsInZlIHPhuqd1Il0sWyJzxrDGoW5nIGdpw6EiLCJ0dXnhur90Il0sWyJjw6J5IGNodeG7kWkiLCJjw6J5IGThu6thIl0sWyJob2EgbGFuIiwiaG9hIGjhu5NuZyJdLFsiaG9hIGx5IiwiaG9hIGxvYSBrw6huIl0sWyJob2EgZ2nhuqV5IiwiaG9hIHBoxrDhu6NuZyJdLFsiY8OieSB4xrDGoW5nIHLhu5NuZyIsImPDonkgbMaw4buhaSBo4buVIl0sWyJy4burbmcgbmfhuq1wIG3hurduIiwicuG7q25nIHRyw6BtIl0sWyJkw7JuZyBzw7RuZyIsImNvbiBrw6puaCJdLFsixJHhu5NpIGNow6giLCLEkeG7k2kgdGjDtG5nIl1dLAoiR2nhuqNpIHRyw60iOltbInBoaW0ga2luaCBk4buLIiwicGhpbSBow6BpIl0sWyJjw6J1IGPDoSIsImLhuq90IGPDoSJdLFsiY2jhu6VwIOG6o25oIiwicXVheSBwaGltIl0sWyJnaGktdGEiLCLEkcOgbiBwaWFubyJdLFsixJHDoG4gYuG6p3UiLCLEkcOgbiB0cmFuaCJdLFsieGVtIHBoaW0iLCJuZ2hlIG5o4bqhYyJdLFsiY+G6r20gdHLhuqFpIiwicGljbmljIl0sWyJjb25jZXJ0IiwiZmVzdGl2YWwiXSxbInBoaW0gaMOgbmggxJHhu5luZyIsInBoaW0gdMOsbmggY+G6o20iXSxbIm5o4bqhYyByYXAiLCJuaOG6oWMgYmFsbGFkIl0sWyJrYXJhb2tlIiwibWFzc2FnZSJdLFsia2FyYW9rZSIsInF1w6FuIGJhciJdLFsiRG9yYWVtb24iLCJDb25hbiJdLFsiTWFydmVsIiwiREMiXSxbIsSR4buNYyBzw6FjaCIsIsSR4buNYyB0cnV54buHbiJdLFsiY+G6o2kgbMawxqFuZyIsImNow6hvIl0sWyJUw6J5IER1IEvDvSIsIlRhbSBRdeG7kWMiXSxbIlRvbSB2w6AgSmVycnkiLCJNaWNrZXkiXSxbIlRo4bqhY2ggU2FuaCIsIlThuqVtIEPDoW0iXV0sCiJOZ8aw4budaSBu4buVaSB0aeG6v25nIjpbWyJUcuG6pW4gVGjDoG5oIiwiVHLGsOG7nW5nIEdpYW5nIl0sWyJKYWNrIChKOTcpIiwiU8ahbiBUw7luZyBNLVRQIl0sWyLEkGVuIFbDonUiLCJCaW56Il0sWyJN4bu5IFTDom0iLCJI4buTIE5n4buNYyBIw6AiXSxbIkjGsMahbmcgR2lhbmciLCJDaGkgUHUiXSxbIlF1YW5nIEjhuqNpIiwiQ8O0bmcgUGjGsOG7o25nIl0sWyLEkOG7mSBNaXhpIiwiVmlydVNzIl0sWyJLYXJpayIsIldvd3kiXSxbIlTDs2MgVGnDqm4iLCJNaW4iXSxbIkhvw6BpIExpbmgiLCJWaeG7h3QgSMawxqFuZyJdLFsiTOG7hyBRdXnDqm4iLCLEkMOgbSBWxKluaCBIxrBuZyJdLFsiU8ahbiBUw7luZyBNLVRQIiwiU29vYmluIl0sWyJNZXNzaSIsIlJvbmFsZG8iXSxbIlRheWxvciBTd2lmdCIsIkJpbGxpZSBFaWxpc2giXSxbIlBoxrDGoW5nIEjhu691IETGsOG7oW5nIChQSEQpIiwiTmd1eeG7hW4gVGjDoG5oIE5hbSAoTlROKSJdLFsiQmlnIEJhbmciLCJIS1QiXSxbIk5leW1hciIsIk1iYXBww6kiXSxbIkVsb24gTXVzayIsIkJpbGwgR2F0ZXMiXV0sCiLhu6huZyBk4bulbmciOltbIlphbG9wYXkiLCJNb01vIl0sWyJHcmFiIiwiQmUiXSxbIlNob3BlZSIsIkxhemFkYSJdLFsiWmFsbyIsIk1lc3NlbmdlciJdLFsiRGlzY29yZCIsIlpvb20iXSxbIlRpa1RvayIsIkZhY2Vib29rIl0sWyJZb3VUdWJlIiwiTmV0ZmxpeCJdLFsiTmV0ZmxpeCIsIkhCTyJdLFsicG9kY2FzdCIsInJhZGlvIl0sWyJsaXZlc3RyZWFtIiwicXVheSBUaWtUb2siXSxbIlNwb3RpZnkiLCJaaW5nIE1QMyJdLFsiSW5zdGFncmFtIiwiUGludGVyZXN0Il0sWyJDaHJvbWUiLCJTYWZhcmkiXV0sCiLEkOG7kyB14buRbmciOltbInRyw6Agc+G7r2EiLCJjw6AgcGjDqiJdLFsic2luaCB04buRIiwibsaw4bubYyDDqXAiXSxbImPDoCBwaMOqIG114buRaSIsImPDoCBwaMOqIHRy4bupbmciXSxbIm7GsOG7m2MgbcOtYSIsIm7GsOG7m2MgZOG7q2EiXSxbInRyw6AgxJHDoG8iLCJ0csOgIHbhuqNpIl0sWyJ0csOgIGNoYW5oIiwidHLDoCB04bqvYyJdLFsiY8OgIHBow6ogxJFlbiIsImPDoCBwaMOqIG7DonUiXSxbInPhu69hIMSR4bqtdSBuw6BuaCIsInPhu69hIGLDsiJdLFsiSGlnaGxhbmRzIiwiUGjDumMgTG9uZyJdLFsidHLDoCDEkcOhIiwibsaw4bubYyBtw61hIl0sWyJtYXRjaGEiLCJjaMOoIFRow6FpIE5ndXnDqm4iXSxbIm7GsOG7m2MgY2FtIiwibsaw4bubYyBjaGFuaCJdLFsiY8OgIHBow6ogcGhpbiIsImPDoCBwaMOqIHBoYSBtw6F5Il0sWyJz4buvYSB0xrDGoWkiLCJz4buvYSDEkeG6t2MiXSxbIm7GsOG7m2Mgc8OibSIsIm7GsOG7m2MgcmF1IG3DoSJdLFsidHLDoCBn4burbmciLCJ0csOgIGhvYSBjw7pjIl0sWyJyxrDhu6N1IHZhbmciLCJiaWEiXV0sCiJUaOG7gyB0aGFvIjpbWyJiw7NuZyBjaHV54buBbiIsImPhuqd1IGzDtG5nIl0sWyJj4bqndSBsw7RuZyIsInRlbm5pcyJdLFsidGVubmlzIiwiYsOzbmcgYsOgbiJdLFsiZ29sZiIsInBpY2tsZWJhbGwiXSxbImLGoWkgbOG7mWkiLCJs4bq3biJdLFsixJHhuqFwIHhlIiwiY2jhuqF5IGLhu5kiXSxbInThuq1wIGd5bSIsImNo4bqheSBi4buZIl0sWyJ5b2dhIiwicGlsYXRlcyJdLFsibGVvIG7DumkiLCLEkWkgYuG7mSDEkcaw4budbmcgZMOgaSJdLFsixJHDoSBj4bqndSIsImPhuqd1IG3DonkiXSxbIsSRdWEgeGUiLCLEkXVhIG5n4buxYSJdLFsidHLGsOG7o3QgdsOhbiIsInRyxrDhu6N0IHBhdGluIl0sWyJiw7NuZyBy4buVIiwiYsOzbmcgbsOpbSJdLFsiYsOzbmcgxJHDoSIsImZ1dHNhbCJdLFsieGVtIGLDs25nIMSRw6EiLCJ4ZW0gYsOzbmcgcuG7lSJdLFsiYmkgYSIsImJvd2xpbmciXSxbImLGoWkgbOG7mWkiLCJjaOG6oXkgYuG7mSJdLFsibMaw4bubdCBzw7NuZyIsImzhurduIGJp4buDbiJdLFsiY+G7rSB04bqhIiwidGjhu4MgaMOsbmgiXSxbIlNFQSBHYW1lcyIsIk9seW1waWMiXSxbIldvcmxkIEN1cCIsIkV1cm8iXV0sCiJUcsOyIGNoxqFpIjpbWyJMacOqbiBRdcOibiIsIlBVQkciXSxbIlZhbG9yYW50IiwiQ1MyIl0sWyJWYWxvcmFudCIsIlBVQkciXSxbIkFtb25nIFVzIiwiTWEgc8OzaSJdLFsiVW5vIiwiY+G7nSB04bu3IHBow7oiXSxbImPhu50gdnVhIiwiY+G7nSB2w6J5Il0sWyJj4budIHTGsOG7m25nIiwiY+G7nSBjYXJvIl0sWyJj4budIHbDonkiLCJj4budIGNhcm8iXSxbInJ1YmlrIiwieOG6v3AgaMOsbmgiXSxbImLDoGkgdMOieSIsIm3huqF0IGNoxrDhu6NjIl0sWyJ0cuG7kW4gdMOsbSIsImLhu4t0IG3huq90IGLhuq90IGTDqiJdLFsiY+G7nSB04bu3IHBow7oiLCJj4budIGPDoSBuZ+G7sWEiXSxbInRp4bq/biBsw6puIiwicGjhu49tIl0sWyJGbGFwcHkgQmlyZCIsIkNhbmR5IENydXNoIl1dLAoiU+G7sSBraeG7h24gdsOgIGzhu4UiOltbIlThur90IiwiVHJ1bmcgdGh1Il0sWyLEkcOhbSBjxrDhu5tpIiwixJHDoW0gaOG7j2kiXSxbInNpbmggbmjhuq10IiwidGnhu4djIHThuqV0IG5pw6puIl0sWyJsw6wgeMOsIiwidGnhu4FuIG3hu6tuZyJdLFsiaOG7jXAgbOG7m3AiLCJo4buNcCBwaOG7pSBodXluaCJdLFsiVmFsZW50aW5lIiwiOC8zIl0sWyJUcnVuZyB0aHUiLCJHacOhbmcgc2luaCJdLFsia2hhaSB0csawxqFuZyIsInTDom4gZ2lhIl0sWyJ04buRdCBuZ2hp4buHcCIsImtoYWkgZ2nhuqNuZyJdLFsibGnDqm4gaG9hbiIsInRp4buHYyBuxrDhu5tuZyJdLFsiY291bnRkb3duIiwicGjDoW8gaG9hIl0sWyJRdeG7kWMga2jDoW5oIiwiR2nhu5cgVOG7lSBIw7luZyBWxrDGoW5nIl0sWyJU4bq/dCBOZ3V5w6puIMSQw6FuIiwiVOG6v3QgRMawxqFuZyBs4buLY2giXSxbInRow7RpIG7DtGkiLCLEkeG6p3kgdGjDoW5nIl0sWyJo4buZaSBjaOG7oyIsInRyaeG7g24gbMOjbSJdLFsiSGFsbG93ZWVuIiwiTm9lbCJdLFsiVGjhuqduIFTDoGkiLCJUaOG7lSDEkOG7i2EiXV0sCiJUaMawxqFuZyBoaeG7h3UiOltbIktGQyIsIkxvdHRlcmlhIl0sWyJpUGhvbmUiLCJTYW1zdW5nIl0sWyJWZXNwYSIsIllhbWFoYSJdLFsiVmluYW1pbGsiLCJUSCBUcnVlIE1pbGsiXSxbIkJpdGkncyIsIlRoxrDhu6NuZyDEkMOsbmgiXSxbIlZpbmZhc3QiLCJIeXVuZGFpIl0sWyJOaWtlIiwiQWRpZGFzIl0sWyJUb3lvdGEiLCJIb25kYSJdLFsiVmlldHRlbCIsIlZpbmFwaG9uZSJdLFsiVmlldGNvbWJhbmsiLCJCSURWIl0sWyJUaOG6vyBHaeG7m2kgRGkgxJDhu5luZyIsIkZQVCBTaG9wIl0sWyJQaXp6YSBIdXQiLCJEb21pbm8ncyJdLFsiU3RhcmJ1Y2tzIiwiVGhlIENvZmZlZSBIb3VzZSJdXQp9";
-const W=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(_D),c=>c.charCodeAt(0))));
+const W={
+ "Đồ ăn": [
+  ["phở","hủ tiếu"],
+  ["bánh mì","bánh bao"],
+  ["bún chả","bún thịt nướng"],
+  ["cơm tấm","cơm trộn"],
+  ["bánh xèo","bánh khọt"],
+  ["bánh pía","bánh trung thu"],
+  ["chè","tào phớ"],
+  ["nem chua","chả giò"],
+  ["bún bò","bún riêu"],
+  ["phở cuốn","gỏi cuốn"],
+  ["xôi đậu xanh","xôi gấc"],
+  ["cháo lòng","cháo sườn"],
+  ["bánh cuốn","bánh hỏi"],
+  ["lẩu","nướng"],
+  ["bánh chưng","bánh tét"],
+  ["bún mọc","bún ngan"],
+  ["mì quảng","cao lầu"],
+  ["cơm chiên","mì xào"],
+  ["bánh flan","panna cotta"],
+  ["bún đậu","bún chả cá"],
+  ["bánh tráng nướng","bánh tráng cuốn"],
+  ["ốc","ngao"],
+  ["thịt kho","cá kho"],
+  ["canh chua","canh khổ qua"],
+  ["chả cá","chả lụa"],
+  ["xúc xích","lạp xưởng"],
+  ["bánh bèo","bánh nậm"],
+  ["bún mắm","bún cá"],
+  ["bánh canh","nui"],
+  ["trứng vịt lộn","trứng cút"],
+  ["kem","đá bào"],
+  ["sữa chua","phô mai"],
+  ["bánh gối","há cảo"],
+  ["mực nướng","gà nướng"],
+  ["bánh đúc","bánh giò"],
+  ["bánh rán","bánh tiêu"],
+  ["bún thang","bún ốc"],
+  ["miến gà","miến lươn"],
+  ["xôi gà","xôi xéo"],
+  ["cháo","súp"],
+  ["sườn nướng","thịt xiên"],
+  ["pizza","mì Ý"],
+  ["hamburger","sandwich"],
+  ["mì tôm","mì trứng"],
+  ["sầu riêng","mít"],
+  ["bánh bột lọc","bánh ít"],
+  ["cơm cháy","cơm lam"],
+  ["nem nướng","chả ram"],
+  ["gỏi xoài","nộm đu đủ"],
+  ["bánh crepe","waffle"],
+  ["kem que","kem ốc quế"],
+  ["bún sứa","bún hến"],
+  ["phở bò","phở gà"],
+  ["bánh tráng trộn","gỏi khô bò"],
+  ["gà rán","gà quay"],
+  ["mì cay","lẩu Thái"]
+ ],
+ "Động vật": [
+  ["trâu","bò"],
+  ["sói","gấu xám"],
+  ["voi","tê giác"],
+  ["khỉ","vượn"],
+  ["rùa","ba ba"],
+  ["ếch","cóc"],
+  ["gà","vịt"],
+  ["chó","mèo"],
+  ["hổ","báo"],
+  ["cua","ghẹ"],
+  ["ong","kiến ba khoang"],
+  ["dơi","chim én đuôi dài"],
+  ["nhím","chuột"],
+  ["bê","nghé"],
+  ["chim cút","chim trĩ"],
+  ["heo","lợn rừng"],
+  ["dê","cừu"],
+  ["ngựa","lừa"],
+  ["cá heo","cá voi"],
+  ["cá chép","cá rô"],
+  ["gấu trúc","gấu túi"],
+  ["thỏ","sóc"],
+  ["rắn","thằn lằn"],
+  ["bướm","chuồn chuồn"],
+  ["kiến","mối"],
+  ["muỗi","ruồi"],
+  ["công","gà tây"],
+  ["cú","chim lợn"],
+  ["sư tử","báo tuyết"],
+  ["cá mập","cá đuối"],
+  ["cá vàng","cá bảy màu"],
+  ["ngỗng","thiên nga"],
+  ["nhện","sâu"],
+  ["lạc đà","lạc đà không bướu"],
+  ["hà mã","lợn biển"],
+  ["bồ câu","chim sẻ"],
+  ["khỉ đột","đười ươi"],
+  ["dế","châu chấu"],
+  ["tắc kè","thạch sùng"],
+  ["cá thu","cá ngừ"],
+  ["cáo","chó rừng"],
+  ["hươu","nai"],
+  ["sứa","hải quỳ"],
+  ["bạch tuộc","mực"],
+  ["chim én","chim yến"],
+  ["vẹt","chim sáo"],
+  ["tằm","nhộng"],
+  ["hến","sò"],
+  ["chồn","rái cá"],
+  ["cá sấu","kỳ đà"],
+  ["đại bàng","diều hâu"],
+  ["ngựa vằn","hươu cao cổ"],
+  ["gấu bắc cực","gấu nâu"],
+  ["chó béc giê","chó husky"],
+  ["mèo Ba Tư","mèo Anh"],
+  ["cá koi","cá rồng"],
+  ["sâu róm","cuốn chiếu"],
+  ["cá bống","cá trê"]
+ ],
+ "Nơi chốn": [
+  ["Hà Nội","Huế"],
+  ["Sài Gòn","Bình Dương"],
+  ["Đà Lạt","Sa Pa"],
+  ["Phú Quốc","Côn Đảo"],
+  ["Hội An","Đường Lâm"],
+  ["Sơn La","Điện Biên"],
+  ["chợ Bến Thành","chợ Đồng Xuân"],
+  ["Hồ Gươm","Hồ Tây"],
+  ["Đà Nẵng","Hải Phòng"],
+  ["Nha Trang","Vũng Tàu"],
+  ["Cần Thơ","Cà Mau"],
+  ["Mũi Né","Phan Thiết"],
+  ["bệnh viện","phòng khám"],
+  ["sân bay","ga tàu"],
+  ["Vịnh Hạ Long","Vịnh Lan Hạ"],
+  ["Quảng Ninh","Lạng Sơn"],
+  ["Ninh Bình","Hà Giang"],
+  ["Dinh Độc Lập","Bảo tàng Chứng tích Chiến tranh"],
+  ["Lăng Bác","Văn Miếu"],
+  ["siêu thị","chợ"],
+  ["công viên","vườn thú"],
+  ["thư viện","nhà sách"],
+  ["rạp chiếu phim","nhà hát"],
+  ["bãi biển","hồ bơi"],
+  ["chùa","nhà thờ"],
+  ["trường đại học","trường cao đẳng"],
+  ["quán nhậu","quán cà phê"],
+  ["chung cư","nhà phố"],
+  ["bến xe","bến tàu"],
+  ["Quy Nhơn","Phú Yên"],
+  ["Cát Bà","Lý Sơn"],
+  ["đỉnh Fansipan","đỉnh Langbiang"],
+  ["Tràng An","Bái Đính"],
+  ["Địa đạo Củ Chi","Địa đạo Vịnh Mốc"],
+  ["đình làng","đền thờ"],
+  ["sân vận động","nhà thi đấu"],
+  ["ngân hàng","bưu điện"],
+  ["khách sạn","nhà nghỉ"],
+  ["trung tâm thương mại","cửa hàng tiện lợi"],
+  ["Tam Đảo","Ba Vì"],
+  ["Mù Cang Chải","Mộc Châu"],
+  ["động Phong Nha","hang Sơn Đoòng"],
+  ["Bà Nà Hills","Núi Bà Đen"],
+  ["Cầu Rồng","Cầu Vàng"],
+  ["Bãi Sao","Bãi Dài"],
+  ["Hồ Tràm","Long Hải"],
+  ["nhà hàng","quán vỉa hè"],
+  ["homestay","khu nghỉ dưỡng"],
+  ["phòng gym","phòng yoga"],
+  ["tiệm cắt tóc","tiệm nail"],
+  ["phòng họp","phòng làm việc"],
+  ["nhà máy","kho hàng"],
+  ["Buôn Ma Thuột","Pleiku"],
+  ["Sóc Trăng","Bạc Liêu"],
+  ["Bến Tre","Tiền Giang"],
+  ["Vinpearl","Sun World"],
+  ["Landmark 81","Bitexco"],
+  ["Nhà hát Lớn Hà Nội","Nhà hát Thành phố Hồ Chí Minh"],
+  ["trường mầm non","trường tiểu học"],
+  ["quán trà sữa","quán kem"],
+  ["chợ nổi","chợ đêm"],
+  ["sân golf","sân tennis"],
+  ["Lotte","Takashimaya"],
+  ["Aeon","Vincom"],
+  ["Winmart","Bách Hóa Xanh"],
+  ["Ga Sài Gòn","Ga Hà Nội"],
+  ["Nội Bài","Tân Sơn Nhất"],
+  ["phố đi bộ Nguyễn Huệ","phố đi bộ Hồ Gươm"],
+  ["Cầu Long Biên","Cầu Thăng Long"],
+  ["Nhà thờ Đức Bà","Nhà thờ Lớn Hà Nội"],
+  ["Suối Tiên","Đầm Sen"],
+  ["Đại Nội Huế","Hoàng thành Thăng Long"]
+ ],
+ "Vật dụng": [
+  ["nón lá","mũ bảo hiểm"],
+  ["xe máy","xe đạp"],
+  ["ủng đi mưa","giày leo núi"],
+  ["quạt","máy lạnh"],
+  ["tủ lạnh","tủ đông"],
+  ["bàn ủi","máy sấy tóc"],
+  ["ô dù","áo mưa"],
+  ["gối ôm","gối nằm"],
+  ["điều khiển tivi","tay cầm chơi game"],
+  ["nồi cơm điện","bếp điện"],
+  ["cây chổi","cây lau nhà"],
+  ["kính râm","kính cận"],
+  ["bật lửa","diêm"],
+  ["ổ khóa","chìa khóa"],
+  ["gương","cửa kính"],
+  ["điện thoại","máy tính bảng"],
+  ["laptop","máy tính để bàn"],
+  ["tai nghe","loa"],
+  ["bàn chải","lược"],
+  ["kem đánh răng","xà phòng"],
+  ["khăn tắm","khăn mặt"],
+  ["máy giặt","máy rửa chén"],
+  ["lò vi sóng","máy nướng bánh mì"],
+  ["ghế sofa","ghế đẩu"],
+  ["đồng hồ báo thức","đồng hồ cát"],
+  ["ví","túi xách"],
+  ["túi đựng laptop","túi đựng máy ảnh"],
+  ["bút bi","bút dạ"],
+  ["kéo","dao"],
+  ["đèn pin","đèn bàn"],
+  ["bàn phím","chuột máy tính"],
+  ["máy ảnh","máy quay"],
+  ["sạc dự phòng","củ sạc"],
+  ["máy xay sinh tố","máy ép trái cây"],
+  ["ấm đun nước","bình thủy"],
+  ["muỗng","ống hút"],
+  ["khay đá","khuôn bánh"],
+  ["khẩu trang","khăn che mặt"],
+  ["nhẫn","bông tai"],
+  ["mũ len","mũ rộng vành"],
+  ["chảo","nồi"],
+  ["đũa","nĩa"],
+  ["ly thủy tinh","ca inox"],
+  ["chai","lọ"],
+  ["thùng rác","giỏ đựng đồ"],
+  ["búa","cưa"],
+  ["tua vít","kìm"],
+  ["đèn LED","đèn sợi đốt"],
+  ["ổ cắm","phích cắm"],
+  ["quạt trần","quạt đứng"],
+  ["son môi","phấn má"],
+  ["nước hoa","nến thơm"],
+  ["ô tô","xe tải"],
+  ["tivi","màn hình"],
+  ["bình giữ nhiệt","bình nước"],
+  ["túi nilon","túi giấy"],
+  ["găng tay","khăn quàng"],
+  ["áo khoác","áo mưa bộ"],
+  ["giày thể thao","giày da"],
+  ["guốc gỗ","giày búp bê"],
+  ["bàn học","bàn làm việc"],
+  ["ghế gỗ","ghế nhựa"],
+  ["nệm","giường"]
+ ],
+ "Nghề & đời sống": [
+  ["bác sĩ","y tá"],
+  ["nhân viên giao hàng","nhân viên kho"],
+  ["giáo viên","gia sư"],
+  ["ca sĩ","nhạc sĩ"],
+  ["công an","bộ đội"],
+  ["đầu bếp","thợ làm bánh"],
+  ["thợ cắt tóc","thợ làm nail"],
+  ["nhà báo","biên tập viên"],
+  ["kỹ sư xây dựng","kiến trúc sư"],
+  ["luật sư","thẩm phán"],
+  ["nông dân","ngư dân"],
+  ["tài xế taxi","tài xế xe buýt"],
+  ["streamer","youtuber"],
+  ["vận động viên","huấn luyện viên"],
+  ["diễn viên","người mẫu"],
+  ["họa sĩ","nhiếp ảnh gia"],
+  ["phi công","tiếp viên hàng không"],
+  ["lính cứu hỏa","cảnh sát giao thông"],
+  ["đi chợ","đi siêu thị"],
+  ["ngủ trưa","ngủ đêm"],
+  ["nhà văn","nhà thơ"],
+  ["thợ may","thợ thêu"],
+  ["nha sĩ","dược sĩ"],
+  ["kế toán","thủ quỹ"],
+  ["lập trình viên","phiên dịch viên"],
+  ["thợ điện","thợ nước"],
+  ["bảo vệ","tạp vụ"],
+  ["MC","diễn giả"],
+  ["tăng ca","trực đêm"],
+  ["sinh viên","học sinh"],
+  ["thợ xây","thợ mộc"],
+  ["thợ sửa xe","thợ sửa điện thoại"],
+  ["giám đốc","trưởng phòng"],
+  ["thư ký","lễ tân"],
+  ["nhà đầu tư","nhà môi giới"],
+  ["hộ lý","kỹ thuật viên xét nghiệm"],
+  ["hướng dẫn viên","nhân viên bán vé"],
+  ["thầy bói","thầy phong thủy"],
+  ["nghỉ phép","nghỉ ốm"],
+  ["kẹt xe","ngập nước"],
+  ["đi làm","đi học"],
+  ["ăn tối","ăn trưa"],
+  ["bán hàng online","bán hàng chợ"],
+  ["ở trọ","ở ký túc xá"],
+  ["hiệu trưởng","giám thị"],
+  ["nhân viên văn phòng","nhân viên bán hàng"],
+  ["trưởng nhóm","giám đốc dự án"],
+  ["thực tập sinh","nhân viên mới"],
+  ["làm thêm","làm tự do"],
+  ["đi công tác","đi du lịch"],
+  ["ăn sáng","ăn vặt"],
+  ["chạy deadline","họp online"],
+  ["tăng lương","thưởng Tết"],
+  ["ngủ nướng","thức khuya"]
+ ],
+ "Thiên nhiên": [
+  ["mưa","sương mù"],
+  ["sấm","sét"],
+  ["núi","đồi"],
+  ["sông","suối"],
+  ["biển","hồ"],
+  ["rừng","vườn"],
+  ["hoa sen","hoa súng"],
+  ["hoa mai","hoa đào"],
+  ["cây dừa","cây cau"],
+  ["tre","liễu"],
+  ["mặt trăng","ngôi sao"],
+  ["cầu vồng","ráng chiều"],
+  ["san hô","rong biển"],
+  ["thác nước","hang động"],
+  ["bão","lốc xoáy"],
+  ["tuyết","mưa đá"],
+  ["sa mạc","thảo nguyên"],
+  ["đảo","bán đảo"],
+  ["nắng gắt","mưa lớn"],
+  ["hoa hồng","hoa cúc"],
+  ["cây đa","cây bàng"],
+  ["cỏ","rêu"],
+  ["ao","đầm"],
+  ["lúa","ngô"],
+  ["bình minh","hoàng hôn"],
+  ["lũ","sóng thần"],
+  ["mưa phùn","mưa rào"],
+  ["mặt trời","sao chổi"],
+  ["mây","khói"],
+  ["cát","đất"],
+  ["bùn","đất sét"],
+  ["hoa cải","hoa tam giác mạch"],
+  ["hoa hướng dương","hoa cúc dại"],
+  ["cây thông","cây tùng"],
+  ["cây mía","cây sắn"],
+  ["hoa phượng","hoa bằng lăng"],
+  ["vách đá","bãi cát"],
+  ["thung lũng","hẻm núi"],
+  ["đồng bằng","cao nguyên"],
+  ["đầm lầy","bãi bồi"],
+  ["mạch nước ngầm","suối nước nóng"],
+  ["sương","hơi nước"],
+  ["núi lửa","động đất"],
+  ["đom đóm","ve sầu"],
+  ["sương giá","băng trôi"],
+  ["cây chuối","cây đu đủ"],
+  ["hoa lan","hoa mẫu đơn"],
+  ["hoa ly","hoa loa kèn"],
+  ["hoa giấy","hoa dâm bụt"],
+  ["cây xương rồng","cây lưỡi hổ"],
+  ["rừng ngập mặn","rừng tràm"],
+  ["con kênh","hồ chứa nước"],
+  ["đồi chè","đồi thông"]
+ ],
+ "Giải trí": [
+  ["phim kinh dị","phim hài"],
+  ["câu cá","thả lưới"],
+  ["chụp ảnh","quay phim"],
+  ["đàn ukulele","kèn saxophone"],
+  ["đàn bầu","đàn tranh"],
+  ["xem phim","nghe nhạc"],
+  ["xem xiếc","xem ảo thuật"],
+  ["concert","festival"],
+  ["phim hành động","phim tình cảm"],
+  ["nhạc rap","nhạc ballad"],
+  ["massage","xông hơi"],
+  ["karaoke","quán bar"],
+  ["Doraemon","Conan"],
+  ["Marvel","DC"],
+  ["đọc truyện tranh","đọc tiểu thuyết"],
+  ["cải lương","chèo"],
+  ["Tây Du Ký","Tam Quốc"],
+  ["Tom và Jerry","Mickey"],
+  ["Thạch Sanh","Tấm Cám"]
+ ],
+ "Người nổi tiếng": [
+  ["Trấn Thành","Trường Giang"],
+  ["Jack (J97)","HIEUTHUHAI"],
+  ["Đen Vâu","Binz"],
+  ["Mỹ Tâm","Hồ Ngọc Hà"],
+  ["Hương Giang","Chi Pu"],
+  ["Quang Hải","Công Phượng"],
+  ["Độ Mixi","ViruSs"],
+  ["Karik","Wowy"],
+  ["Tóc Tiên","Min"],
+  ["Hoài Linh","Việt Hương"],
+  ["Lệ Quyên","Đàm Vĩnh Hưng"],
+  ["Sơn Tùng M-TP","Soobin"],
+  ["Messi","Ronaldo"],
+  ["Taylor Swift","Billie Eilish"],
+  ["Phương Hữu Dưỡng (PHD)","Nguyễn Thành Nam (NTN)"],
+  ["Big Bang","HKT"],
+  ["Neymar","Mbappé"],
+  ["Elon Musk","Bill Gates"]
+ ],
+ "Ứng dụng": [
+  ["Zalopay","MoMo"],
+  ["Grab","Be"],
+  ["Shopee","Lazada"],
+  ["Zalo","Messenger"],
+  ["Discord","Zoom"],
+  ["TikTok","Facebook"],
+  ["YouTube","Netflix"],
+  ["FPT Play","VieON"],
+  ["Google Maps","Apple Maps"],
+  ["CapCut","Canva"],
+  ["Spotify","Zing MP3"],
+  ["Instagram","Pinterest"],
+  ["Chrome","Safari"]
+ ],
+ "Đồ uống": [
+  ["trà sữa","cà phê"],
+  ["sinh tố","nước ép"],
+  ["cà phê muối","cà phê trứng"],
+  ["nước mía","nước dừa"],
+  ["trà đào","trà vải"],
+  ["trà chanh","trà tắc"],
+  ["cà phê đen","cà phê nâu"],
+  ["sữa đậu nành","sữa bò"],
+  ["Highlands","Phúc Long"],
+  ["trà đá","trà nóng"],
+  ["matcha","chè Thái Nguyên"],
+  ["nước cam","nước chanh"],
+  ["cà phê phin","cà phê pha máy"],
+  ["sữa tươi","sữa đặc"],
+  ["nước sâm","nước rau má"],
+  ["trà gừng","trà hoa cúc"],
+  ["rượu vang","bia"]
+ ],
+ "Thể thao": [
+  ["bóng chuyền","bóng chuyền bãi biển"],
+  ["cầu lông","tennis"],
+  ["bóng bàn","bóng quần"],
+  ["golf","pickleball"],
+  ["bơi lội","nhảy cầu"],
+  ["đạp xe","chạy bộ"],
+  ["tập gym","tập aerobic"],
+  ["yoga","pilates"],
+  ["leo núi","đi bộ đường dài"],
+  ["đá cầu","cầu mây"],
+  ["đua xe","đua ngựa"],
+  ["trượt ván","trượt patin"],
+  ["bóng rổ","bóng ném"],
+  ["bóng đá","futsal"],
+  ["xem bóng đá","xem bóng rổ"],
+  ["bi a","bowling"],
+  ["chạy tiếp sức","chạy vượt rào"],
+  ["lướt sóng","lướt ván buồm"],
+  ["cử tạ","thể hình"],
+  ["SEA Games","Olympic"],
+  ["World Cup","Euro"]
+ ],
+ "Trò chơi": [
+  ["Liên Quân","Liên Minh Huyền Thoại"],
+  ["Valorant","CS2"],
+  ["Free Fire","PUBG"],
+  ["Among Us","Ma sói"],
+  ["Uno","Mèo nổ"],
+  ["cờ vua","cờ vây"],
+  ["cờ tướng","cờ caro"],
+  ["cờ đam","cờ nhảy"],
+  ["rubik","xếp hình"],
+  ["bài tây","mạt chược"],
+  ["trốn tìm","bịt mắt bắt dê"],
+  ["cờ tỷ phú","cờ cá ngựa"],
+  ["tiến lên","phỏm"],
+  ["Flappy Bird","Candy Crush"]
+ ],
+ "Sự kiện và lễ": [
+  ["Tết Đoan Ngọ","Tết Trung thu"],
+  ["đám cưới","đám hỏi"],
+  ["sinh nhật","tiệc tất niên"],
+  ["lì xì","tiền mừng"],
+  ["họp lớp","họp phụ huynh"],
+  ["Valentine","8/3"],
+  ["lễ Phục sinh","lễ Tạ ơn"],
+  ["khai trương","tân gia"],
+  ["tốt nghiệp","khai giảng"],
+  ["liên hoan","tiệc nướng"],
+  ["countdown","pháo hoa"],
+  ["Quốc khánh","Giỗ Tổ Hùng Vương"],
+  ["Tết Nguyên Đán","Tết Dương lịch"],
+  ["thôi nôi","đầy tháng"],
+  ["hội chợ","triển lãm"],
+  ["Halloween","Noel"],
+  ["Thần Tài","Thổ Địa"]
+ ],
+ "Thương hiệu": [
+  ["KFC","Lotteria"],
+  ["Apple","Samsung"],
+  ["Vespa","Yamaha"],
+  ["Vinamilk","TH True Milk"],
+  ["Biti's","Thượng Đình"],
+  ["Vinfast","Hyundai"],
+  ["Nike","Adidas"],
+  ["Toyota","Honda"],
+  ["Viettel","Vinaphone"],
+  ["Vietcombank","BIDV"],
+  ["Thế Giới Di Động","FPT Shop"],
+  ["Pizza Hut","Domino's"],
+  ["Starbucks","The Coffee House"]
+ ],
+ "Học đường": [
+  ["bút chì","bút mực"],
+  ["bảng đen","bảng trắng"],
+  ["giờ ra chơi","giờ tan học"],
+  ["sổ đầu bài","sổ liên lạc"],
+  ["giấy nháp","giấy thi"],
+  ["thước kẻ","ê ke"],
+  ["bút xóa","cục tẩy"],
+  ["điểm danh","trả bài"],
+  ["kiểm tra miệng","kiểm tra viết"],
+  ["lớp trưởng","lớp phó"],
+  ["bảng điểm","học bạ"],
+  ["học kỳ","năm học"],
+  ["chào cờ","sinh hoạt lớp"],
+  ["cổng trường","sân trường"],
+  ["phòng thí nghiệm","phòng tin học"],
+  ["phấn trắng","phấn màu"],
+  ["đồng phục","áo lớp"],
+  ["cặp sách","ba lô"],
+  ["học thêm","tự học"],
+  ["thi thử","thi thật"]
+ ],
+ "Du lịch": [
+  ["vé một chiều","vé khứ hồi"],
+  ["hộ chiếu","định cư"],
+  ["vali","túi du lịch"],
+  ["hành lý xách tay","hành lý ký gửi"],
+  ["nhận phòng","trả phòng"],
+  ["phòng đơn","phòng đôi"],
+  ["giường tầng","giường đôi"],
+  ["tour ghép","tour riêng"],
+  ["bản đồ","la bàn"],
+  ["đi phượt","đi nghỉ dưỡng"],
+  ["ngắm bình minh","ngắm hoàng hôn"],
+  ["cắm trại","dã ngoại"],
+  ["lều trại","túi ngủ"],
+  ["bưu thiếp","ảnh lưu niệm"],
+  ["đặt vé","đổi vé"],
+  ["quầy thủ tục","cổng lên máy bay"],
+  ["chuyến bay thẳng","chuyến bay nối chuyến"],
+  ["xe đưa đón","xe thuê tự lái"],
+  ["mùa cao điểm","mùa thấp điểm"],
+  ["lặn biển","chèo kayak"]
+ ],
+ "Âm nhạc": [
+  ["đàn nguyệt","đàn tỳ bà"],
+  ["sáo trúc","tiêu"],
+  ["trống cơm","trống đồng"],
+  ["guitar điện","guitar thùng"],
+  ["violin","cello"],
+  ["piano","đàn organ"],
+  ["đơn ca","song ca"],
+  ["hợp ca","tốp ca"],
+  ["điệp khúc","phiên khúc"],
+  ["giai điệu","nhịp điệu"],
+  ["nốt nhạc","dấu lặng"],
+  ["nhạc không lời","nhạc có lời"],
+  ["nhạc phim","nhạc quảng cáo"],
+  ["nhạc trữ tình","nhạc cách mạng"],
+  ["nhạc sống","nhạc thu âm"],
+  ["hát bè","hát chính"],
+  ["hát nhép","hát thật"],
+  ["phòng thu","phòng tập"],
+  ["đĩa than","băng cassette"],
+  ["trống jazz","trống điện tử"]
+ ],
+ "Thời trang": [
+  ["áo cổ tròn","áo cổ tim"],
+  ["áo khoác gió","áo khoác da"],
+  ["áo len","áo nỉ"],
+  ["áo ba lỗ","áo hai dây"],
+  ["quần ống rộng","quần ống đứng"],
+  ["quần kaki","quần jean"],
+  ["váy xếp ly","váy chữ A"],
+  ["váy ngắn","váy dài"],
+  ["giày lười","giày buộc dây"],
+  ["giày cao gót","giày đế xuồng"],
+  ["dép lê","dép quai hậu"],
+  ["mũ beret","mũ lưỡi trai"],
+  ["khăn choàng","khăn lụa"],
+  ["cà vạt","nơ cổ"],
+  ["túi đeo chéo","túi xách tay"],
+  ["vòng cổ","vòng tay"],
+  ["khuyên tai","kẹp tóc"],
+  ["khuy áo","khóa kéo"],
+  ["vải lanh","vải lụa"],
+  ["họa tiết kẻ sọc","họa tiết chấm bi"]
+ ],
+ "Nhà bếp": [
+  ["xào","rang"],
+  ["luộc","hấp"],
+  ["ninh","kho"],
+  ["chiên ngập dầu","áp chảo"],
+  ["muối chua","ngâm giấm"],
+  ["băm nhỏ","thái lát"],
+  ["gọt vỏ","bóc vỏ"],
+  ["nhào bột","cán bột"],
+  ["đánh trứng","đánh kem"],
+  ["rây bột","rổ rá"],
+  ["muôi canh","vá lỗ"],
+  ["đũa cả","kẹp gắp"],
+  ["dao gọt","dao thái"],
+  ["thớt gỗ","thớt nhựa"],
+  ["nồi áp suất","nồi nấu chậm"],
+  ["lò nướng","nồi chiên không dầu"],
+  ["bếp từ","bếp hồng ngoại"],
+  ["màng bọc thực phẩm","giấy bạc"],
+  ["dầu hào","nước tương"],
+  ["bột năng","bột bắp"]
+ ],
+ "Cảm xúc": [
+  ["hồi hộp","lo lắng"],
+  ["vui mừng","phấn khích"],
+  ["ngượng ngùng","tự tin"],
+  ["tức giận","ấm ức"],
+  ["ghen tị","ghen tuông"],
+  ["ngạc nhiên","hoài nghi"],
+  ["buồn bã","thất vọng"],
+  ["cô đơn","nhớ nhà"],
+  ["nhớ nhung","tiếc nuối"],
+  ["tự hào","mãn nguyện"],
+  ["ngưỡng mộ","kính trọng"],
+  ["nhẹ nhõm","thư thái"],
+  ["sợ hãi","ghê sợ"],
+  ["chán nản","mệt mỏi"],
+  ["tò mò","háo hức"],
+  ["biết ơn","cảm động"],
+  ["bối rối","xấu hổ"],
+  ["bất an","nóng lòng"],
+  ["hối hận","tội lỗi"],
+  ["thương cảm","thương nhớ"]
+ ]
+};
 const S={n:5,imp:1,spy:0,liar:0,cats:new Set(Object.keys(W)),hint:true};
 const app=document.getElementById('app');
 let G=null,tick=null;
@@ -79,33 +769,62 @@ try{USED=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
 function saveUsed(){try{localStorage.setItem(KEY,JSON.stringify([...USED]))}catch(e){}}
 function poolAll(){const a=[];[...S.cats].forEach(c=>W[c].forEach(p=>a.push([c,p])));return a}
 function poolInfo(){const a=poolAll(),left=a.filter(([c,p])=>!USED.has(keyOf(c,p))).length;return `<div class="row"><p class="s" style="margin:0">Còn ${left}/${a.length} cặp chưa chơi</p><button class="chip" onclick="USED.clear();saveUsed();setup()">Làm mới</button></div>`}
-const $=(h)=>{app.innerHTML=h};
+const $=(h)=>{const focus=document.activeElement.getAttribute("onclick");app.innerHTML=h;
+ if(focus)Array.from(app.querySelectorAll("button")).find(b=>b.getAttribute("onclick")===focus)?.focus({preventScroll:true})};
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 
 function setup(){
  clearInterval(tick);
- $(`<div><h1>Kẻ Giả <span>Mạo</span></h1><p class="s">Chuyền điện thoại, ai cũng biết từ bí mật — trừ kẻ giả mạo.</p></div>
- <div class="row"><b>Số người chơi</b><div class="step"><button aria-label="giảm" onclick="ch('n',-1)">−</button><span>${S.n}</span><button aria-label="tăng" onclick="ch('n',1)">+</button></div></div>
- <div class="row"><b>Số kẻ giả mạo</b><div class="step"><button aria-label="giảm" onclick="ch('imp',-1)">−</button><span>${S.imp}</span><button aria-label="tăng" onclick="ch('imp',1)">+</button></div></div>
- <div class="row"><b>Số gián điệp (kền kền: sống đến cuối)</b><div class="step"><button aria-label="giảm" onclick="ch('spy',-1)">−</button><span>${S.spy}</span><button aria-label="tăng" onclick="ch('spy',1)">+</button></div></div>
- <div class="row"><b>Số kẻ nói dối (biết từ, thắng nếu bị loại)</b><div class="step"><button aria-label="giảm" onclick="ch('liar',-1)">−</button><span>${S.liar}</span><button aria-label="tăng" onclick="ch('liar',1)">+</button></div></div>
- <div class="row"><b>Cho kẻ giả mạo biết chủ đề</b><button class="chip ${S.hint?'on':''}" onclick="S.hint=!S.hint;setup()">${S.hint?'Có':'Không'}</button></div>
- <div style="display:flex;flex-direction:column;gap:10px"><div class="hd"><span>Chủ đề</span><span><button onclick="allc(1)">Tất cả</button><button onclick="allc(0)">Bỏ hết</button></span></div><div class="chips">${Object.keys(W).map(c=>`<button class="chip ${S.cats.has(c)?'on':''}" onclick="tg('${c}')">${c}<i>${W[c].length}</i></button>`).join('')}</div></div>
- <details style="color:var(--mut);font-size:14px;line-height:1.6"><summary>Luật tính điểm</summary>Loại dần: mỗi vòng nhóm loại 1 người, đến khi hết kẻ giả mạo hoặc kẻ giả mạo ≥ số người còn lại.<br>• Phe dân thắng: dân thường +2 (cả người đã bị loại).<br>• Kẻ giả mạo thắng: mỗi kẻ giả mạo còn sống +3.<br>• Gián điệp (kền kền): +3 nếu còn sống khi ván kết thúc, dù phe nào thắng.<br>• Kẻ nói dối: +3 nếu bị loại.<br>• Kẻ giả mạo bị loại mà đoán đúng từ: +2.<br>Điểm cộng dồn qua các ván.</details>
+ const roles=[
+  ['n','Người chơi','Từ 3 đến 15 người'],
+  ['imp','Kẻ giả mạo','Không biết từ bí mật'],
+  ['spy','Gián điệp','Nhận từ gần nghĩa, cố sống sót'],
+  ['liar','Kẻ nói dối','Thắng nếu bị bỏ phiếu loại']
+ ];
+ const selected=S.cats.size;
+ $(`<header>
+ <svg viewBox="0 0 100 100" aria-hidden="true">
+  <path fill="#ffcf3f" d="M82 0l4 11 11 4-11 4-4 11-4-11-11-4 11-4zM9 57l3 7 7 3-7 3-3 7-3-7-6-3 6-3z"/>
+  <path fill="#b89aff" stroke="#ede3ff" stroke-width="3" d="M16 49a34 34 0 0 1 68 0q0 22 10 32Q86 95 70 84q-16 20-31 0-24 15-29-1 6-12 6-34Z"/>
+  <rect x="21" y="35" width="58" height="31" rx="15" fill="#211637"/>
+  <path stroke="white" stroke-width="10" stroke-linecap="round" d="M43 46v8m21-8v8"/>
+ </svg>
+ <div><h1>Kẻ <span>Giả Mạo</span></h1><p class="s">Chuyền máy, mô tả từ bí mật và tìm người giả mạo.</p></div></header>
+ <div class="lobby"><aside><section class="panel">
+ <div class="hd">Chia vai</div>
+ ${roles.map(([key,label,note])=>`<div class="row">
+ <div><b>${label}</b><small>${note}</small></div>
+ <div class="step"><button aria-label="Giảm ${label}" onclick="ch('${key}',-1)">−</button>
+ <span>${S[key]}</span><button aria-label="Tăng ${label}" onclick="ch('${key}',1)">+</button></div></div>`).join('')}
+ <div class="row"><b>Gợi ý chủ đề cho kẻ giả mạo</b><button aria-pressed="${S.hint}" class="chip switch ${S.hint?'on':''}" onclick="S.hint=!S.hint;setup()">${S.hint?'Bật':'Tắt'}</button></div>
+ </section>
+  <details style="margin-top:12px"><summary>Luật tính điểm</summary>Loại dần: mỗi vòng nhóm loại 1 người, đến khi hết kẻ giả mạo hoặc kẻ giả mạo ≥ số người còn lại.<br>• Phe dân thắng: dân thường +2 (cả người đã bị loại).<br>• Kẻ giả mạo thắng: mỗi kẻ giả mạo còn sống +3.<br>• Gián điệp (kền kền): +3 nếu còn sống khi ván kết thúc, dù phe nào thắng.<br>• Kẻ nói dối: +3 nếu bị loại.<br>• Kẻ giả mạo bị loại mà đoán đúng từ: +2.<br>Điểm cộng dồn qua các ván.</details>
+
+ </aside><section class="panel">
+ <div class="hd"><span>Chủ đề · ${selected}/${Object.keys(W).length}</span><span><button onclick="allc(1)">Tất cả</button><button onclick="allc(0)">Bỏ hết</button></span></div>
+ <div class="chips">${Object.keys(W).map(c=>`<button aria-pressed="${S.cats.has(c)}" class="chip ${S.cats.has(c)?'on':''}" onclick="tg('${c}')">${c}<i>${W[c].length}</i></button>`).join('')}</div>
  ${poolInfo()}
- <div style="flex:1"></div>
- <button class="big" onclick="start()">Bắt đầu</button>`);
+ </section></div>
+ <footer><button class="big" onclick="start()" ${selected?'':'disabled'}>${selected?'Bắt đầu →':'Chọn ít nhất một chủ đề'}</button></footer>`);
+
 }
 function ch(k,d){
  S[k]=Math.max(k==='n'?3:k==='imp'?1:0,Math.min(k==='n'?15:S.n-1,S[k]+d));
  while(S.imp+S.spy+S.liar>=S.n){if(k!=='n'&&S[k]>(k==='imp'?1:0))S[k]--;else if(S.spy>0)S.spy--;else if(S.liar>0)S.liar--;else S.imp--}
  setup();
 }
-function allc(on){S.cats=new Set(on?Object.keys(W):[Object.keys(W)[0]]);setup()}
-function tg(c){S.cats.has(c)?S.cats.size>1&&S.cats.delete(c):S.cats.add(c);setup()}
+function allc(on){S.cats=new Set(on?Object.keys(W):[]);setup()}
+function tg(c){S.cats.has(c)?S.cats.delete(c):S.cats.add(c);setup()}
 function start(){
+ if(!S.cats.size)return;
  const all=poolAll();let av=all.filter(([c,p])=>!USED.has(keyOf(c,p)));
- if(!av.length){all.forEach(([c,p])=>USED.delete(keyOf(c,p)));av=all}
+ if(!av.length){
+  // Set giữ thứ tự rút, kể cả khi tải lại lịch sử từ localStorage.
+  const last=[...USED].pop();
+  all.forEach(([c,p])=>USED.delete(keyOf(c,p)));
+  av=all.filter(([c,p])=>keyOf(c,p)!==last);
+  if(!av.length)av=all;
+ }
  const [cat,pr]=rnd(av);USED.add(keyOf(cat,pr));saveUsed();const word=pr[0];
  const roles=Array(S.n).fill(0);let k=0;
  while(k<S.imp){const i=Math.floor(Math.random()*S.n);if(!roles[i]){roles[i]=1;k++}}
