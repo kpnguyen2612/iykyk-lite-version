@@ -4,7 +4,7 @@ Trò chơi tiệc tùng (party game) offline chuyền điện thoại siêu nh�
 
 ## 🎮 Cách chơi
 1. **Cài đặt ván chơi**: Chọn số người chơi, số Kẻ Giả Mạo, Gián Điệp, Kẻ Nói Dối và các chủ đề từ vựng.
-2. **Chuyền máy xem vai**: Lần lượt từng người cầm máy, chạm vào thẻ để mở xem từ bí mật (chạm lại để úp thẻ chống nhìn lén), sau đó bấm chuyền cho người tiếp theo.
+2. **Chuyền máy xem vai**: Mỗi người có 30 giây từ lần lật đầu tiên. Úp thẻ hoặc chuyển ứng dụng không dừng đồng hồ. Khi hết giờ, thẻ tự khóa. Bạn có thể chuyền máy sớm.
 3. **Thảo luận & Mô tả**: Người được chọn nói trước. Mỗi người nói 1 câu mô tả về từ của mình (không được nói thẳng tên từ!).
 4. **Bỏ phiếu**: Cả nhóm thảo luận và bỏ phiếu loại người bị nghi ngờ là Kẻ Giả Mạo.
 

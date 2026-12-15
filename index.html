@@ -836,19 +836,61 @@ function start(){
  G={cat,word:sw?sy:word,syn:sw?word:sy,roles,alive:Array(S.n).fill(true),got:Array(S.n).fill(0),i:0,open:false,first:Math.floor(Math.random()*S.n)};
  reveal();
 }
+const VIEW_SECONDS=30;
+let viewTick;
+function secondsLeft(){
+ return Math.max(0,Math.ceil((G.viewUntil-Date.now())/1000));
+}
+function updateView(){
+ if(!G?.viewUntil || G.locked)return;
+ const left=secondsLeft();
+ if(!left){
+  clearInterval(viewTick);
+  G.locked=true;
+  G.open=false;
+  reveal();
+  return;
+ }
+ const counter=document.getElementById('viewTime');
+ counter.textContent=left+' giây';
+ counter.style.color=left<=5?'var(--bad)':'var(--acc)';
+}
+document.addEventListener('visibilitychange',()=>{
+ if(!G?.viewUntil || G.locked)return;
+ if(document.hidden && G.open){
+  G.open=false;
+  reveal();
+ }else updateView();
+});
 function reveal(){
  const p=G.i,imp=G.roles[p]===1,o=G.open;
  $(`<div class="stage">
   <div class="dots">${G.roles.map((_,i)=>`<i class="${i<p?'d':i===p?'c':''}"></i>`).join('')}</div><p class="s">Người chơi ${p+1} / ${S.n}</p>
-  <button class="cardbox ${o?'open':''} ${o&&imp?'imp':''}" onclick="flip()" aria-live="polite">
-   ${o?(imp?`<div class="word">Bạn là kẻ giả mạo</div><p class="s">${S.hint?'Chủ đề: '+G.cat:'Hãy nghe và đoán từ bí mật'}</p>`
+  ${G.locked?'':G.viewUntil?'<b id="viewTime" role="timer"></b>':`<p class="s">Bạn có ${VIEW_SECONDS} giây từ lần lật đầu tiên</p>`}
+  <button ${G.locked?'disabled':''} class="cardbox ${o?'open':''} ${o&&imp?'imp':''}" onclick="flip()" aria-live="polite">
+   ${G.locked?'Hết giờ · Thẻ đã khóa':o?(imp?`<div class="word">Bạn là kẻ giả mạo</div><p class="s">${S.hint?'Chủ đề: '+G.cat:'Hãy nghe và đoán từ bí mật'}</p>`
          :`<p class="s">${G.roles[p]===3?'Bạn là kẻ nói dối: bạn thắng nếu bị loại. Từ bí mật':'Từ bí mật'}</p><div class="word">${G.roles[p]===2?G.syn:G.word}</div>`):'Chạm để xem vai của bạn'}
   </button>
-  ${o?'<button class="big" onclick="nextP()">Đã xem, chuyền tiếp</button>':'<p class="s">Đảm bảo chỉ mình bạn nhìn màn hình</p>'}
+  ${G.viewUntil?`<button class="big" onclick="nextP()">${p===S.n-1?'Bắt đầu thảo luận':'Chuyền cho người tiếp theo'}</button>`:'<p class="s">Đảm bảo chỉ mình bạn nhìn màn hình</p>'}
  </div>`);
+ updateView();
 }
-function flip(){G.open=!G.open;try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}reveal()}
+function flip(){
+ if(G.locked)return;
+ if(!G.viewUntil){
+  G.viewUntil=Date.now()+VIEW_SECONDS*1000;
+  viewTick=setInterval(updateView,200);
+ }
+ if(!secondsLeft())return updateView();
+ G.open=!G.open;
+ try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
+ reveal();
+}
 function nextP(){
+ if(!G.viewUntil)return;
+ clearInterval(viewTick);
+ G.viewUntil=null;
+ G.locked=false;
  G.open=false;G.i++;
  G.i>=S.n?discuss():reveal();
 }
