@@ -939,7 +939,7 @@ function updateView(){
  if(!left)return nextP();
  const frame=document.querySelector('.cardFrame');
  const remaining=(G.viewUntil-Date.now())/(VIEW_SECONDS*1000);
- frame.querySelector('rect').style.strokeDasharray=Math.max(0,remaining*100)+' 100';
+ frame.querySelector('#viewTime rect').style.strokeDasharray=Math.max(0,remaining*100)+' 100';
  frame.classList.toggle('low',left<=5);
  frame.querySelectorAll('.seconds').forEach(el=>el.textContent=left+'s');
 }
