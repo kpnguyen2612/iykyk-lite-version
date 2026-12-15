@@ -55,7 +55,7 @@ body:has(.deal){background:#17181c}
 .badge{position:absolute;top:28px;left:24px;background:#0f1013;border:1px solid #393a40;padding:4px 10px;font-size:12px;font-weight:800;box-shadow:0 4px 12px #0004;pointer-events:none}
 #viewTime{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;color:var(--mint);filter:drop-shadow(0 0 9px currentColor)}
 #viewTime rect{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-dasharray:100 100;transition:stroke-dasharray .2s linear}
-.cardFrame.low #viewTime,.cardFrame.low .badge{color:var(--bad)}
+
 .progress{width:100%;border:1px solid #34353b;background:#222328;padding:7px;border-radius:30px;font-size:12px;color:#adaeb8}
 .progress b{color:#ff743a;font-size:13px}
 .dots{display:flex;gap:5px;justify-content:center;margin-top:5px}
@@ -78,6 +78,41 @@ body:has(.deal){background:#17181c}
 details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;color:var(--mut);font-size:14px;line-height:1.6}
 details summary{cursor:pointer;font-weight:800;color:var(--ink)}
 .hide{display:none!important}
+body:has(.stage){background:radial-gradient(ellipse at top,#1e302c,transparent 55%),#141619}
+.stage{--card:#212529;--ink:#f6faf8;--mut:#b4c1bd;--acc:#ffbe54;--civ:#36e787;color:var(--ink)}
+.deal{--mint:var(--civ)}
+.deal.faker{--mint:#ff796c}
+.deal.liar{--mint:#c7a0ff}
+.cardFrame{background:radial-gradient(ellipse at top,#303439,#202327 70%)}
+.cardFrame:has(.open){animation:turn .32s ease-out}
+@keyframes turn{from{transform:perspective(850px) rotateY(-75deg);opacity:.3}to{transform:none;opacity:1}}
+.cardFrame.low .badge{color:var(--bad);border-color:currentColor}
+.cardbox.open{padding:58px 20px 116px;justify-content:space-evenly}
+.deal .secret{border-radius:18px;line-height:1.6}
+.deal .word{line-height:1.15;margin:10px 0}
+.badge,.topic{border-radius:10px}
+.hideRole,.cardbox:not(.open) .cardAction{background:#353a40;border-color:#50555b}
+.cardNote{padding:0 8px;bottom:20px}
+.stage .big{padding:13px;color:#241908;box-shadow:0 4px #a86519}
+.stage .ghost{color:var(--ink);box-shadow:none;background:var(--card)}
+.stage h2{font:800 30px/1.2 "Baloo 2",system-ui;margin:0}
+.round{color:var(--civ);font-size:13px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.clock{width:min(240px,66vw);aspect-ratio:1;border-radius:50%;padding:6px;background:conic-gradient(var(--civ) var(--time,100%),#34393e 0);box-shadow:0 0 40px #36e78715}
+.clock span{display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;height:100%;background:#191d20;border-radius:50%}
+.clock .timer{font-size:clamp(42px,14vw,64px);color:var(--ink);line-height:1.2}
+.clock .low{color:var(--bad)}
+.clock small{color:var(--mut);font-size:14px}
+.stage .sheet{width:100%;background:var(--card);padding:16px;border-radius:18px;border:1px solid var(--line);overflow-wrap:anywhere}
+.sheet b{display:block;font-size:21px;color:var(--civ)}
+.sheet b.spy{color:var(--spy)}
+.ballot{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.ballot button{display:flex;align-items:center;gap:8px;padding:12px 8px;background:var(--card);color:var(--ink);font-weight:700;font-size:14px;border-radius:16px;border:1px solid var(--line)}
+.ballot b{background:#343a40;color:var(--acc);border-radius:50%;width:32px;line-height:32px;flex:none}
+.ballot button:hover{border-color:var(--acc)}
+.stage .names .row{padding:10px 14px}
+.stage .names .row b{font-weight:800}
+.stage .names .row small{color:var(--mut)}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 body{height:auto;min-height:100dvh;background:radial-gradient(ellipse at top,#352858,transparent 65%),#151126}
 main{max-width:500px;min-height:100dvh}
@@ -130,16 +165,16 @@ const W={
  "Đồ ăn": [
   ["phở","hủ tiếu"],
   ["bánh mì","bánh bao"],
-  ["bún chả","bún thịt nướng"],
+  ["bún chả","nem lụi"],
   ["cơm tấm","cơm trộn"],
   ["bánh xèo","bánh khọt"],
   ["bánh pía","bánh trung thu"],
   ["chè","tào phớ"],
   ["nem chua","chả giò"],
   ["bún bò","bún riêu"],
-  ["phở cuốn","gỏi cuốn"],
+  ["phở cuốn","bò lá lốt"],
   ["xôi đậu xanh","xôi gấc"],
-  ["cháo lòng","cháo sườn"],
+  ["cháo lòng","cơm gà"],
   ["bánh cuốn","bánh hỏi"],
   ["lẩu hải sản","bò nướng"],
   ["bánh chưng","bánh tét"],
@@ -148,14 +183,14 @@ const W={
   ["cơm chiên","mì xào"],
   ["bánh flan","panna cotta"],
   ["bún đậu","bún chả cá"],
-  ["bánh tráng nướng","bánh tráng cuốn"],
+  ["bánh tráng nướng","bắp xào"],
   ["ốc luộc","ngao hấp"],
   ["thịt kho","cá kho"],
   ["canh chua","canh khổ qua"],
   ["chả cá","chả lụa"],
   ["xúc xích","lạp xưởng"],
-  ["bánh bèo","bánh nậm"],
-  ["bún mắm","bún cá"],
+  ["bánh bèo","bánh căn"],
+  ["bún mắm","canh cá"],
   ["bánh canh","nui"],
   ["trứng vịt lộn","trứng cút chiên"],
   ["kem","đá bào"],
@@ -171,15 +206,15 @@ const W={
   ["sườn nướng","thịt xiên"],
   ["pizza","mì Ý"],
   ["hamburger","sandwich"],
-  ["mì tôm","mì trứng"],
+  ["mì tôm","mì udon"],
   ["sầu riêng","mít"],
-  ["bánh bột lọc","bánh ít"],
+  ["bánh bột lọc","bánh da lợn"],
   ["cơm cháy","cơm lam"],
   ["nem nướng","chả ram"],
   ["gỏi xoài","nộm đu đủ"],
   ["bánh crepe","bánh waffle"],
   ["kem que","kem ốc quế"],
-  ["bún sứa","bún hến"],
+  ["bún sứa","gỏi sứa"],
   ["phở bò","phở gà"],
   ["bánh tráng trộn","gỏi khô bò"],
   ["gà rán","gà quay"],
@@ -227,10 +262,10 @@ const W={
   ["tắc kè","thạch sùng"],
   ["cá thu","cá ngừ"],
   ["cáo","chó rừng"],
-  ["hươu","nai"],
+  ["hươu","kangaroo"],
   ["sứa","hải quỳ"],
   ["bạch tuộc","mực"],
-  ["chim én","chim yến"],
+  ["chim én","chim cánh cụt"],
   ["vẹt","chim sáo"],
   ["tằm","bọ cánh cứng"],
   ["hến","sò"],
@@ -243,7 +278,7 @@ const W={
   ["mèo Ba Tư","mèo Anh"],
   ["cá koi","cá rồng"],
   ["sâu róm","cuốn chiếu"],
-  ["cá bống","cá trê"],
+  ["cá bống","cá nóc"],
   ["đom đóm","ve sầu"]
  ],
  "Nơi chốn": [
@@ -261,7 +296,7 @@ const W={
   ["Mũi Né","Sầm Sơn"],
   ["bệnh viện","phòng khám"],
   ["sân bay","ga tàu"],
-  ["Vịnh Hạ Long","Vịnh Lan Hạ"],
+  ["Vịnh Hạ Long","đảo Jeju"],
   ["Quảng Ninh","Lạng Sơn"],
   ["Ninh Bình","Hà Giang"],
   ["Dinh Độc Lập","Bảo tàng Chứng tích Chiến tranh"],
@@ -272,7 +307,7 @@ const W={
   ["rạp chiếu phim","nhà hát"],
   ["bãi biển","hồ bơi"],
   ["chùa","nhà thờ"],
-  ["trường đại học","trường cao đẳng"],
+  ["trường đại học","trung tâm ngoại ngữ"],
   ["quán nhậu","quán cà phê"],
   ["chung cư","nhà phố"],
   ["bến xe","bến tàu"],
@@ -280,7 +315,7 @@ const W={
   ["Cát Bà","Lý Sơn"],
   ["đỉnh Fansipan","đỉnh Langbiang"],
   ["Tràng An","Bái Đính"],
-  ["Địa đạo Củ Chi","Địa đạo Vịnh Mốc"],
+  ["Địa đạo Củ Chi","Cầu Hiền Lương"],
   ["đình làng","đền thờ"],
   ["sân vận động","nhà thi đấu"],
   ["ngân hàng","bưu điện"],
@@ -290,7 +325,7 @@ const W={
   ["động Phong Nha","hang Sơn Đoòng"],
   ["Bà Nà Hills","Núi Bà Đen"],
   ["Cầu Rồng","Cầu Vàng"],
-  ["Bãi Sao","Bãi Dài"],
+  ["Bãi Sao","đồi cát Mũi Né"],
   ["Hồ Tràm","Long Hải"],
   ["nhà hàng","quán vỉa hè"],
   ["phòng gym","phòng yoga"],
@@ -301,16 +336,16 @@ const W={
   ["Sóc Trăng","Bạc Liêu"],
   ["Bến Tre","Tiền Giang"],
   ["Landmark 81","Bitexco"],
-  ["Nhà hát Lớn Hà Nội","Nhà hát Thành phố Hồ Chí Minh"],
+  ["Nhà hát Lớn Hà Nội","Bảo tàng Hà Nội"],
   ["trường mầm non","trường tiểu học"],
   ["quán trà sữa","quán kem"],
   ["chợ nổi","chợ đêm"],
   ["sân golf","sân tennis"],
-  ["Ga Sài Gòn","Ga Hà Nội"],
+  ["Ga Sài Gòn","Bến xe Miền Đông"],
   ["Nội Bài","Tân Sơn Nhất"],
-  ["phố đi bộ Nguyễn Huệ","phố đi bộ Hồ Gươm"],
-  ["Cầu Long Biên","Cầu Thăng Long"],
-  ["Nhà thờ Đức Bà","Nhà thờ Lớn Hà Nội"],
+  ["phố đi bộ Nguyễn Huệ","phố cổ Hà Nội"],
+  ["Cầu Long Biên","cầu Nhật Tân"],
+  ["Nhà thờ Đức Bà","chùa Một Cột"],
   ["Suối Tiên","Đầm Sen"],
   ["Đại Nội Huế","Hoàng thành Thăng Long"]
  ],
@@ -338,7 +373,7 @@ const W={
   ["ghế sofa","ghế đẩu"],
   ["đồng hồ báo thức","đồng hồ cát"],
   ["ví","túi xách"],
-  ["túi đựng laptop","túi đựng máy ảnh"],
+  ["túi đựng laptop","hộp đựng kính"],
   ["kéo","dao"],
   ["đèn pin","đèn bàn"],
   ["bàn phím","chuột máy tính"],
@@ -357,9 +392,9 @@ const W={
   ["nước hoa","nến thơm"],
   ["ô tô","xe tải"],
   ["tivi","màn hình"],
-  ["bình giữ nhiệt","bình nước"],
+  ["bình giữ nhiệt","phích nước"],
   ["túi nilon","túi giấy"],
-  ["bàn học","bàn làm việc"],
+  ["bàn học","bàn ăn"],
   ["ghế gỗ","ghế nhựa"],
   ["nệm","giường"]
  ],
@@ -385,7 +420,7 @@ const W={
   ["đi chợ","đi siêu thị"],
   ["ngủ trưa","ngủ đêm"],
   ["nhà văn","nhà thơ"],
-  ["thợ may","thợ thêu"],
+  ["thợ may","nhà thiết kế thời trang"],
   ["nha sĩ","dược sĩ"],
   ["kế toán","thủ quỹ"],
   ["lập trình viên","phiên dịch viên"],
@@ -400,7 +435,7 @@ const W={
   ["nhà đầu tư","nhà môi giới"],
   ["hộ lý","kỹ thuật viên xét nghiệm"],
   ["hướng dẫn viên","nhân viên bán vé"],
-  ["thầy bói","thầy phong thủy"],
+  ["thầy bói","nhà ảo thuật"],
   ["nghỉ phép","nghỉ việc"],
   ["kẹt xe","ngập nước"],
   ["đi làm","đi học"],
@@ -446,12 +481,12 @@ const W={
   ["lũ","sóng thần"],
   ["mưa phùn","mưa rào"],
   ["mặt trời","sao chổi"],
-  ["mây","sương trên núi"],
+  ["mây","gió"],
   ["cát","đất"],
   ["bùn","đất sét"],
   ["hoa cải","hoa tam giác mạch"],
   ["hoa hướng dương","hoa cúc dại"],
-  ["cây thông","cây tùng"],
+  ["cây thông","cây phong"],
   ["cây mía","cây sắn"],
   ["hoa phượng","hoa bằng lăng"],
   ["vách đá","bãi cát"],
@@ -464,7 +499,7 @@ const W={
   ["sương giá","băng trôi"],
   ["cây chuối","cây đu đủ"],
   ["hoa lan","hoa mẫu đơn"],
-  ["hoa ly","hoa loa kèn"],
+  ["hoa ly","hoa cẩm tú cầu"],
   ["hoa giấy","hoa dâm bụt"],
   ["cây xương rồng","cây lưỡi hổ"],
   ["rừng ngập mặn","rừng tràm"],
@@ -516,7 +551,7 @@ const W={
   ["TikTok","Facebook"],
   ["YouTube","Netflix"],
   ["FPT Play","VieON"],
-  ["Google Maps","Apple Maps"],
+  ["Google Maps","Google Dịch"],
   ["CapCut","Canva"],
   ["Spotify","Zing MP3"],
   ["Instagram","Pinterest"],
@@ -527,15 +562,15 @@ const W={
   ["sinh tố","nước ép"],
   ["cà phê muối","cà phê trứng"],
   ["nước mía","nước dừa"],
-  ["trà đào","trà vải"],
+  ["trà đào","trà sữa trân châu"],
   ["trà chanh","trà sen"],
   ["cà phê đen","cà phê nâu"],
   ["sữa đậu nành","sữa bò"],
   ["trà đá","trà nóng"],
   ["matcha latte","trà ô long"],
   ["nước cam","nước chanh"],
-  ["cà phê phin","cà phê pha máy"],
-  ["sữa tươi","sữa đặc"],
+  ["cà phê phin","cacao nóng"],
+  ["sữa tươi","sữa chua uống"],
   ["nước sâm","nước rau má"],
   ["trà gừng","trà hoa cúc"],
   ["rượu vang","bia"]
@@ -543,18 +578,18 @@ const W={
  "Thể thao": [
   ["bóng chuyền","bóng nước"],
   ["cầu lông","tennis"],
-  ["bóng bàn","bóng quần"],
+  ["bóng bàn","bóng chày"],
   ["golf","pickleball"],
   ["bơi lội","nhảy cầu"],
   ["đạp xe","chạy bộ"],
   ["tập gym","tập aerobic"],
-  ["yoga","pilates"],
+  ["yoga","thiền"],
   ["leo núi","đi bộ đường dài"],
   ["đá cầu","cầu mây"],
   ["đua xe","đua ngựa"],
   ["trượt ván","trượt patin"],
   ["bóng rổ","bóng ném"],
-  ["bóng đá","futsal"],
+  ["bóng đá","bóng bầu dục"],
   ["nhảy xa","nhảy cao"],
   ["bi a","bowling"],
   ["chạy tiếp sức","chạy vượt rào"],
@@ -569,7 +604,7 @@ const W={
   ["Uno","Mèo nổ"],
   ["cờ vua","cờ vây"],
   ["cờ tướng","cờ caro"],
-  ["cờ đam","cờ nhảy"],
+  ["cờ đam","domino"],
   ["rubik","xếp hình"],
   ["tiến lên miền Nam","mạt chược"],
   ["trốn tìm","bịt mắt bắt dê"],
@@ -624,7 +659,7 @@ const W={
   ["sinh viên","học sinh"],
   ["hiệu trưởng","giám thị"],
   ["bút chì","bút mực"],
-  ["bảng đen","bảng trắng"],
+  ["bảng đen","máy chiếu"],
   ["giờ ra chơi","giờ tan học"],
   ["sổ đầu bài","sổ liên lạc"],
   ["giấy nháp","giấy thi"],
@@ -632,13 +667,13 @@ const W={
   ["bút xóa","cục tẩy"],
   ["điểm danh","trả bài"],
   ["kiểm tra miệng","kiểm tra viết"],
-  ["lớp trưởng","lớp phó"],
+  ["lớp trưởng","bí thư chi đoàn"],
   ["bảng điểm","học bạ"],
   ["học kỳ","năm học"],
   ["chào cờ","sinh hoạt lớp"],
   ["cổng trường","sân trường"],
   ["phòng thí nghiệm","phòng tin học"],
-  ["phấn trắng","phấn màu"],
+  ["phấn trắng","bút đánh dấu"],
   ["đồng phục","áo lớp"],
   ["cặp sách","ba lô"],
   ["học thêm","tự học"],
@@ -654,14 +689,14 @@ const W={
   ["nhận phòng","trả phòng"],
   ["phòng đơn","phòng đôi"],
   ["giường tầng","giường đôi"],
-  ["tour ghép","tour riêng"],
+  ["tour ghép","du lịch tự túc"],
   ["bản đồ","la bàn"],
   ["đi phượt","đi nghỉ dưỡng"],
   ["ngắm bình minh","ngắm hoàng hôn"],
   ["cắm trại","dã ngoại"],
   ["lều trại","túi ngủ"],
   ["bưu thiếp","ảnh lưu niệm"],
-  ["đặt vé","đổi vé"],
+  ["đặt vé","đặt phòng"],
   ["quầy thủ tục","cổng lên máy bay"],
   ["chuyến bay thẳng","chuyến bay nối chuyến"],
   ["xe đưa đón","xe thuê tự lái"],
@@ -680,7 +715,7 @@ const W={
   ["violin","cello"],
   ["piano","đàn organ"],
   ["đơn ca","song ca"],
-  ["hợp ca","tốp ca"],
+  ["hợp ca","độc tấu"],
   ["điệp khúc","phiên khúc"],
   ["giai điệu","nhịp điệu"],
   ["nốt nhạc","dấu lặng"],
@@ -692,7 +727,7 @@ const W={
   ["hát nhép","hát thật"],
   ["phòng thu","phòng tập"],
   ["đĩa than","băng cassette"],
-  ["trống jazz","trống điện tử"]
+  ["trống jazz","kèn trumpet"]
  ],
  "Thời trang": [
   ["ủng đi mưa","giày leo núi"],
@@ -704,9 +739,9 @@ const W={
   ["guốc gỗ","giày búp bê"],
   ["áo cổ tròn","áo sơ mi"],
   ["áo khoác gió","áo khoác da"],
-  ["áo len","áo nỉ"],
+  ["áo len","áo vest"],
   ["áo ba lỗ","áo hai dây"],
-  ["quần ống rộng","quần ống đứng"],
+  ["quần ống rộng","quần short"],
   ["quần kaki","quần jean"],
   ["váy xếp ly","váy chữ A"],
   ["váy ngắn","váy dài"],
@@ -714,7 +749,7 @@ const W={
   ["giày cao gót","giày đế xuồng"],
   ["dép lê","dép quai hậu"],
   ["mũ beret","mũ lưỡi trai"],
-  ["khăn choàng","khăn lụa"],
+  ["khăn choàng","thắt lưng"],
   ["cà vạt","nơ cổ"],
   ["túi đeo chéo","túi xách tay"],
   ["vòng cổ","vòng tay"],
@@ -738,41 +773,41 @@ const W={
   ["chiên ngập dầu","áp chảo"],
   ["muối chua","ngâm giấm"],
   ["băm nhỏ","thái lát"],
-  ["gọt vỏ","bóc vỏ"],
+  ["gọt vỏ","vắt nước"],
   ["nhào bột","cán bột"],
   ["đánh trứng","đánh kem"],
   ["rây bột","rổ inox"],
   ["muôi canh","phới lồng"],
   ["đũa cả","kẹp gắp"],
-  ["dao gọt","dao thái"],
+  ["dao gọt","kéo nhà bếp"],
   ["thớt gỗ","thớt nhựa"],
   ["nồi áp suất","nồi nấu chậm"],
   ["lò nướng","máy nướng bánh mì"],
   ["bếp từ","bếp hồng ngoại"],
   ["màng bọc thực phẩm","giấy bạc"],
   ["dầu hào","nước tương"],
-  ["bột năng","bột bắp"]
+  ["bột năng","bột mì"]
  ],
  "Cảm xúc": [
   ["hồi hộp","phấn khởi"],
   ["vui mừng","biết ơn"],
   ["ngượng ngùng","tự tin"],
   ["tức giận","tủi thân"],
-  ["ghen tị","ghen tuông"],
+  ["ghen tị","tự ti"],
   ["ngạc nhiên","hoài nghi"],
-  ["buồn bã","thất vọng"],
+  ["buồn bã","tức tối"],
   ["cô đơn","nhớ nhà"],
   ["nhớ nhung","tiếc nuối"],
   ["tự hào","mãn nguyện"],
   ["ngưỡng mộ","ghen ghét"],
-  ["nhẹ nhõm","thư thái"],
+  ["nhẹ nhõm","bồn chồn"],
   ["sợ hãi","ghê tởm"],
   ["chán nản","hy vọng"],
   ["tò mò","háo hức"],
-  ["xúc động","bồi hồi"],
+  ["xúc động","kinh ngạc"],
   ["bối rối","xấu hổ"],
   ["bất an","nóng lòng"],
-  ["hối hận","tội lỗi"],
+  ["hối hận","ấm ức"],
   ["thương cảm","oán giận"]
  ]
 };
@@ -884,8 +919,8 @@ document.addEventListener('visibilitychange',()=>{
 function reveal(){
  const p=G.i,role=G.roles[p],imp=role===1;
  const title=imp?'Kẻ Giả Mạo':role===3?'Kẻ Nói Dối':'Từ Khóa Bí Mật';
- const label=imp?'Hòa nhập và đoán từ':role===3?'Hãy để cả nhóm loại bạn':'Từ khóa bí mật';
- $(`<div class="stage deal">
+ const label=imp?'Hòa nhập và đoán từ':role===3?'Hãy để cả nhóm loại bạn':'Ghi nhớ từ của bạn';
+ $(`<div class="stage deal ${!G.open?'':imp?'faker':role===3?'liar':''}">
   <b class="playerTag">Người chơi ${p+1} / ${S.n}</b>
   <div class="cardFrame">
    ${G.open?`
@@ -907,14 +942,14 @@ function reveal(){
      <span class="cardAction">Chạm để xem vai của bạn</span>
     </button>`}
   </div>
-  <div class="progress">Đã mở: <b>${p}/${S.n} người</b> &nbsp;(Còn ${S.n-p} người)
+  <div class="progress">Đã mở: <b>${p+Number(G.open)}/${S.n} người</b> · Còn ${S.n-p-Number(G.open)} người
    <div class="dots">${G.roles.map((_,i)=>`<i class="${i<p?'d':i===p?'c':''}"></i>`).join('')}</div>
   </div>
  </div>`);
  updateView();
 }
 function flip(){
- if(G.open||G.i>=S.n)return;
+ if(G.open||G.i>=S.n||Date.now()<G.allowFlipAt)return;
  G.open=true;
  G.viewUntil=Date.now()+VIEW_SECONDS*1000;
  viewTick=setInterval(updateView,200);
@@ -926,39 +961,50 @@ function nextP(){
  G.viewUntil=null;
  G.open=false;
  G.i++;
+ G.allowFlipAt=Date.now()+550;
  if(G.i>=S.n)discuss();
  else reveal();
+}
+function roundLabel(){
+ const n=aliveIdx().length;
+ return `<div class="round">Vòng ${S.n-n+1} · Còn ${n} người</div>`;
 }
 function discuss(){
  if(G.t===undefined)G.t=S.n*60;
  G.paused=false;
- const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
- function renderTimerUI(){
-  $(`<div class="stage">
-   <p class="s">Người ${G.first+1} nói trước. Mỗi người mô tả từ bằng một câu, rồi bỏ phiếu.</p>
-   <div class="timer" id="t" onclick="togglePause()" style="cursor:pointer" title="Chạm để tạm dừng / tiếp tục">${fmt(G.t)}</div>
-   <p class="s" style="margin-top:-8px;font-size:12px;opacity:.7" id="pause-hint">${G.paused?'⏸ Đang tạm dừng (chạm để tiếp tục)':'Chạm vào giờ để tạm dừng'}</p>
-   <button class="big" onclick="vote()">Bỏ phiếu loại người</button>
-   <button class="big ghost" onclick="setup()">Ván mới</button>
-  </div>`);
- }
- renderTimerUI();
+ $(`<div class="stage">
+  ${roundLabel()}<h2>Thảo luận</h2>
+  <button class="clock" onclick="togglePause()"><span>
+   <b class="timer" id="t"></b><small id="pause-hint"></small>
+  </span></button>
+  <div class="sheet"><b>Người chơi ${G.first+1} nói trước</b>
+   <p class="s">Mỗi người mô tả bằng một câu. Đừng nói ra từ bí mật!</p></div>
+  <button class="big" onclick="vote()">Bỏ phiếu loại người</button>
+  <button class="big ghost" onclick="if(confirm('Dừng ván đang chơi?'))setup()">Ván mới</button>
+ </div>`);
  clearInterval(tick);
- tick=setInterval(()=>{
-  if(G&&!G.paused&&G.t>0){
+ renderClock();
+ if(G.t>0)tick=setInterval(()=>{
+  if(!G.paused){
    G.t--;
-   const e=document.getElementById('t');
-   if(e){e.textContent=fmt(G.t);e.classList.toggle('low',G.t<=30)}
-   if(G.t<=0)clearInterval(tick);
+   renderClock();
+   if(!G.t)clearInterval(tick);
   }
  },1000);
 }
+function renderClock(){
+ const timer=document.getElementById('t');
+ const pad=n=>String(n).padStart(2,'0');
+ timer.textContent=pad(Math.floor(G.t/60))+':'+pad(G.t%60);
+ timer.classList.toggle('low',G.t<=30);
+ const clock=document.querySelector('.clock');
+ clock.style.setProperty('--time',100*G.t/(S.n*60)+'%');
+ clock.disabled=!G.t;
+ document.getElementById('pause-hint').textContent=!G.t?'Hết giờ':G.paused?'Tiếp tục':'Tạm dừng';
+}
 function togglePause(){
- if(!G)return;
  G.paused=!G.paused;
- const e=document.getElementById('t'),h=document.getElementById('pause-hint');
- if(h)h.textContent=G.paused?'⏸ Đang tạm dừng (chạm để tiếp tục)':'Chạm vào giờ để tạm dừng';
- if(e)e.style.opacity=G.paused?'.5':'1';
+ renderClock();
 }
 let T=[];
 try{T=JSON.parse(localStorage.getItem('imposter_scores_lite')||'[]')}catch(e){}
@@ -966,9 +1012,17 @@ function saveT(){try{localStorage.setItem('imposter_scores_lite',JSON.stringify(
 const aliveIdx=()=>G.roles.map((r,i)=>i).filter(i=>G.alive[i]);
 function vote(){
  clearInterval(tick);
- $(`<div class="stage"><p class="s">Nhóm chọn người bị loại (còn ${aliveIdx().length} người)</p>
- <div class="names">${aliveIdx().map(i=>`<button class="chip" onclick="pick(${i})">Người chơi ${i+1}</button>`).join('')}</div>
- <button class="big ghost" onclick="discuss()" style="margin-top:8px">Quay lại thảo luận</button></div>`);
+ $(`<div class="stage">${roundLabel()}<h2>Bỏ phiếu</h2>
+ <p class="s">Chọn người mà nhóm muốn loại.</p>
+ <div class="ballot">${aliveIdx().map(i=>`<button onclick="confirmPick(${i})"><b>${i+1}</b> Người chơi ${i+1}</button>`).join('')}</div>
+ <button class="big ghost" onclick="discuss()">Quay lại thảo luận</button></div>`);
+}
+function confirmPick(i){
+ $(`<div class="stage">${roundLabel()}
+ <h2>Loại người chơi ${i+1}?</h2>
+ <p class="s">Sau khi xác nhận, bạn không thể đổi lựa chọn.</p>
+ <button class="big ghost" onclick="vote()">Chọn lại</button>
+ <button class="big" onclick="pick(${i})">Xác nhận loại</button></div>`);
 }
 function pick(i){
  G.alive[i]=false;
@@ -1002,12 +1056,16 @@ function end(w){
  d.forEach((v,i)=>T[i]+=v);
  saveT();
  $(`<div class="stage">
-  <p class="s">${w==='dan'?'Phe dân thắng: đã loại hết kẻ giả mạo':'Kẻ giả mạo thắng'}</p>
-  <p class="s">Từ bí mật (${G.cat})</p><div class="word">${G.word}</div>
-  <div class="names">${G.roles.map((r,i)=>`<div class="row r${r}"><span>Người chơi ${i+1}</span><span>${['Dân thường','Kẻ giả mạo','Gián điệp ('+G.syn+')','Kẻ nói dối'][r]}${G.alive[i]?'':' (bị loại)'} · <b>+${d[i]} = ${T[i]}</b></span></div>`).join('')}</div>
+  <div class="round">Kết quả · ${G.cat}</div>
+  <h2>${w==='dan'?'Phe dân thắng':'Kẻ giả mạo thắng'}</h2>
+  <div class="sheet"><p class="s">Từ bí mật</p><b>${G.word}</b>
+  ${G.roles.includes(2)?`<p class="s">Từ của gián điệp</p><b class="spy">${G.syn}</b>`:''}</div>
+  <div class="names">${G.roles.map((r,i)=>`<div class="row r${r}">
+   <span><b>Người chơi ${i+1}</b><small>${['Dân thường','Kẻ giả mạo','Gián điệp','Kẻ nói dối'][r]}${G.alive[i]?'':' · Đã loại'}</small></span>
+   <span><b>${T[i]} điểm</b><small>+${d[i]} ván này</small></span></div>`).join('')}</div>
   <button class="big" onclick="start()">Chơi tiếp, từ mới</button>
   <button class="big ghost" onclick="setup()">Đổi cài đặt</button>
-  <button class="big ghost" onclick="T=[];saveT();setup()">Xóa điểm</button>
+  <button class="big ghost" onclick="if(confirm('Xóa toàn bộ điểm?')){T=[];saveT();setup()}">Xóa điểm</button>
  </div>`);
 }
 setup();
